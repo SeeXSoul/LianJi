@@ -91,6 +91,7 @@ git log --oneline      # 应能看到 f3b8949
 | 报错 | 原因 | 处理 |
 | --- | --- | --- |
 | `remote origin already exists` | 之前配过 | `git remote set-url origin <新地址>` |
+| `remote: Repository not found`，且 `git remote -v` 里的地址带「你的用户名」 | 把示例里的 `<占位符>` 连同尖括号一起粘进去，Git 真的去请求一个叫「你的用户名」的账号 | `git remote set-url origin https://github.com/<真实用户名>/lianji.git`，再 `git push -u origin main`；尖括号本身不删掉就是这个结果 |
 | `! [rejected] main -> main (non-fast-forward)` | 远端有本地没有的提交（建仓库时勾了 README） | `git pull --rebase origin main` 再 `git push` |
 | `Permission denied (publickey)` | 用了 SSH 地址但没配公钥 | 换回 HTTPS 地址，或去配 SSH key |
 | `Repository not found` | 地址拼错，或仓库是私有的且未登录 | 核对用户名/仓库名 |
