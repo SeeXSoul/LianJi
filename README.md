@@ -1,11 +1,11 @@
-# 练己 · Lianji
+# 练己 · LianJi
 
-[![CI](https://github.com/SeeXSoul/Lianji/actions/workflows/ci.yml/badge.svg)](https://github.com/SeeXSoul/Lianji/actions/workflows/ci.yml)
+[![CI](https://github.com/SeeXSoul/LianJi/actions/workflows/ci.yml/badge.svg)](https://github.com/SeeXSoul/LianJi/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **本地优先的个人训练与饮食助手。** 输入身体数据和可用器械，得到一份能直接照着练的计划：训练分化、动作要点、器械用法、每日餐单，全部在浏览器本地计算，不联网、不上传、不注册。
 
-**在线试用 → [seexsoul.github.io/Lianji](https://seexsoul.github.io/Lianji/)**（零安装，打开即用）
+**在线试用 → [seexsoul.github.io/LianJi](https://seexsoul.github.io/LianJi/)**（零安装，打开即用）
 
 ![练己首页](docs/screenshots/home.png)
 
@@ -37,8 +37,8 @@
 ## 快速开始
 
 ```bash
-git clone https://github.com/SeeXSoul/Lianji.git
-cd Lianji
+git clone https://github.com/SeeXSoul/LianJi.git
+cd LianJi
 npm start          # 本地起服务，默认 http://127.0.0.1:8765/
 ```
 

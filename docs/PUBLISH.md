@@ -8,14 +8,15 @@
 
 | 项目 | 值 |
 | --- | --- |
-| 仓库 | https://github.com/SeeXSoul/Lianji |
-| Pages | https://seexsoul.github.io/Lianji/ |
+| 仓库 | https://github.com/SeeXSoul/LianJi |
+| Pages | https://seexsoul.github.io/LianJi/ |
 | 分支 / 目录 | `main` / `/ (root)` |
 | 部署方式 | Deploy from a branch（内部走 `pages build and deployment` 工作流） |
 
-**注意大小写**：仓库名是 `Lianji`（首字母大写），Pages 路径也必须是 `/Lianji/`。
-访问 `/lianji/` 会返回 GitHub Pages 的 404（页面提示 *There isn't a GitHub Pages site here*），
-容易误判成「没部署成功」。写链接时统一用 `/Lianji/`。
+**路径大小写敏感**：仓库名是 `LianJi` —— 首字母 L 大写、中间的 J 也大写，两个 i 都是小写。
+Pages 项目地址必须一模一样写成 `/LianJi/`。写成 `/lianji/` 或 `/Lianji/`（J 写成小写）
+都会拿到 GitHub 的通用 404（*There isn't a GitHub Pages site here*），看起来像「没部署成功」，
+其实只是大小写不对。引用线上地址时直接从这张表复制，不要手打。
 
 
 ## 一、现状（2026-12-08）
@@ -33,7 +34,7 @@
 
 | 选项 | 填什么 |
 | --- | --- |
-| Repository name | `lianji`（或 `fitness-coach`） |
+| Repository name | `LianJi`（与 Pages 路径一致；大小写会影响访问地址） |
 | Visibility | `Public`（Pages 免费版要求公开） |
 | Add a README file | **不勾** |
 | Add .gitignore | **不勾** |
