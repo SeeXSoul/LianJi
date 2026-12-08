@@ -120,6 +120,12 @@ if (!libHtml.includes('深蹲')) { console.log('FAIL 动作库没有内容'); ba
 if (els['gear-list'].innerHTML.includes('undefined')) { console.log('FAIL 器械卡 undefined'); bad++; }
 if (els['diet-meals'].innerHTML.includes('NaN')) { console.log('FAIL 餐单出现 NaN'); bad++; }
 
+const gearHtml = els['gear-list'].innerHTML;
+if ((gearHtml.match(/怎么认/g) || []).length < 25) { console.log('FAIL 器械卡数量不足（应 ≥25）'); bad++; }
+if (!gearHtml.includes('跑步机') || !gearHtml.includes('腿举机')) { console.log('FAIL 器械卡内容缺失'); bad++; }
+if (!els['home-list'].innerHTML.includes('1.5L 矿泉水瓶')) { console.log('FAIL 居家替代清单缺失'); bad++; }
+if (!libHtml.includes('没器械可以用')) { console.log('FAIL 动作卡缺少居家替代块'); bad++; }
+
 if (process.env.FB_TEST_VIDEO) {
   if (!libHtml.includes('data-video="bb-squat"')) { console.log('FAIL 登记了 BVID 却没渲染页面内播放按钮'); bad++; }
   if (!libHtml.includes('video-btn')) { console.log('FAIL 缺少视频按钮样式类'); bad++; }

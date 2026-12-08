@@ -38,3 +38,30 @@ run('进阶 增肌 5天 健身房', { sex: 'male', age: 24, height: 178, weight:
 run('女生 减脂 4天 只有哑铃+弹力带', { sex: 'female', age: 22, height: 163, weight: 58, activity: 'light', goal: 'cut', level: 1, days: 4, equip: ['dumbbell', 'band'] });
 run('居家 2天 纯自重', { sex: 'male', age: 30, height: 172, weight: 80, activity: 'sedentary', goal: 'recomp', level: 1, days: 2, equip: [] });
 run('力量 6天 健身房', { sex: 'male', age: 28, height: 180, weight: 85, activity: 'high', goal: 'strength', level: 3, days: 6, equip: ['barbell', 'dumbbell', 'machine', 'cable', 'bench', 'pullupbar', 'cardio', 'kettlebell'] });
+
+/* ---- 数据完整性 ---- */
+const gear = vm.runInContext('FB_DATA.gear', ctx);
+const exs = vm.runInContext('FB_DATA.exercises', ctx);
+const household = vm.runInContext('FB_DATA.household', ctx);
+const problems = [];
+
+if (gear.length < 25) problems.push('器械条目偏少: ' + gear.length);
+for (const g of gear) {
+  ['looks', 'usage', 'adjust', 'safety'].forEach((k) => {
+    const v = g[k];
+    if (!v || (Array.isArray(v) && !v.length)) problems.push(`${g.id} 缺少 ${k}`);
+  });
+  for (const id of g.exercises) {
+    if (!exs.some((e) => e.id === id)) problems.push(`${g.id} 关联了不存在的动作 ${id}`);
+  }
+}
+if (household.length < 8) problems.push('居家替代条目偏少: ' + household.length);
+for (const h of household) {
+  ['item', 'load', 'use', 'note'].forEach((k) => { if (!h[k]) problems.push(`${h.item} 缺少 ${k}`); });
+}
+const withHome = exs.filter((e) => e.home && e.home.length).length;
+if (withHome < 20) problems.push('带居家替代的动作偏少: ' + withHome);
+
+console.log('器械条目', gear.length, '| 居家物品', household.length, '| 带居家替代的动作', withHome);
+console.log(problems.length ? 'DATA FAIL:\n' + problems.join('\n') : 'DATA PASS');
+process.exit(problems.length ? 1 : 0);

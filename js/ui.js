@@ -196,6 +196,10 @@
     try { localStorage.setItem(KEY_DONE, JSON.stringify(map)); } catch (e) { /* ignore */ }
   }
 
+  function onlyBodyweight(equip) {
+    return !equip || !equip.some(function (id) { return id !== 'bodyweight'; });
+  }
+
   function renderPlan() {
     var plan = state.plan;
     if (!plan) return;
@@ -208,6 +212,8 @@
       '<p class="hint">每天 ' + (plan.days[0] ? plan.days[0].items.length : 0) + ' 个动作，全周约 ' + totalSets +
       ' 组。带勾选框的记录本周完成情况，周日自动清零。</p>' +
       (plan.warnings.length ? plan.warnings.map(function (w) { return '<div class="notice">' + esc(w) + '</div>'; }).join('') : '') +
+      (onlyBodyweight(state.profile.equip) ?
+        '<div class="notice info">你目前只勾了自重。想加负荷可以用水瓶、书包或油桶——见「器械指南」底部的「没器械？用身边的物品」。</div>' : '') +
       '<div class="actions"><button class="ghost" id="btn-export-plan">导出 Markdown</button>' +
       '<button class="ghost" id="btn-print">打印 / 存 PDF</button></div>';
 
@@ -326,6 +332,13 @@
     return (typeof FB_VIDEOS !== 'undefined' && FB_VIDEOS[id]) ? FB_VIDEOS[id] : null;
   }
 
+  function homeBlock(ex) {
+    if (!ex.home || !ex.home.length) return '';
+    return '<div class="home-alt"><b>没器械可以用</b><ul>' + ex.home.map(function (h) {
+      return '<li>用 <b>' + esc(h.item) + '</b>（' + esc(h.load) + '）—— ' + esc(h.note) + '</li>';
+    }).join('') + '</ul></div>';
+  }
+
   function videoAction(ex) {
     if (videoOf(ex.id)) {
       return '<button class="video-btn" data-video="' + esc(ex.id) + '">▶ 在页面内看示范</button>';
@@ -410,6 +423,7 @@
         '<ul>' + ex.cues.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
         (ex.mistakes.length ? '<ul class="bad">' + ex.mistakes.map(function (c) { return '<li>✕ ' + esc(c) + '</li>'; }).join('') + '</ul>' : '') +
         (alts ? '<div class="alts">替代动作：' + alts + '</div>' : '') +
+        homeBlock(ex) +
         videoAction(ex) +
         '</div>';
     }).join('');
@@ -445,26 +459,53 @@
   }
 
   /* ---------------- 器械 ---------------- */
+  var GEAR_CATS = [
+    { id: '', label: '全部' },
+    { id: 'cardio', label: '有氧' },
+    { id: 'machine', label: '力量器械' },
+    { id: 'free', label: '自由重量' },
+    { id: 'tool', label: '小工具' }
+  ];
+  var CAT_LABEL = { cardio: '有氧', machine: '力量器械', free: '自由重量', tool: '小工具' };
+
   function renderGear() {
+    var cat = state.gearCat || '';
     var box = $('#gear-list');
+    var filter = $('#gear-filter');
+
+    if (filter) {
+      filter.innerHTML = GEAR_CATS.map(function (c) {
+        return '<button type="button" class="chip' + (cat === c.id ? ' on' : '') + '" data-cat="' + c.id + '">' +
+          c.label + '</button>';
+      }).join('');
+      filter.querySelectorAll('[data-cat]').forEach(function (b) {
+        b.onclick = function () { state.gearCat = b.getAttribute('data-cat'); renderGear(); };
+      });
+    }
+
     function block(title, items, cls) {
       if (!items || !items.length) return '';
       return '<div><b>' + title + '</b><ul class="' + (cls || '') + '">' +
         items.map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') + '</ul></div>';
     }
-    box.innerHTML = D.equipment.map(function (eq) {
-      var related = D.exercises.filter(function (ex) {
-        return ex.equip.indexOf(eq.id) >= 0 || (ex.alt || []).indexOf(eq.id) >= 0;
-      }).slice(0, 6);
+
+    var list = D.gear.filter(function (g) { return !cat || g.cat === cat; });
+
+    box.innerHTML = list.map(function (g) {
+      var related = g.exercises.map(function (id) {
+        var ex = D.exercises.filter(function (e) { return e.id === id; })[0];
+        return ex ? '<a href="#ex-' + id + '" data-ex="' + id + '">' + esc(ex.name) + '</a>' : '';
+      }).filter(Boolean);
+
       return '<div class="gear-card">' +
-        '<div class="top">' + gearSVG(eq.icon) +
-        '<div><h3>' + esc(eq.name) + '</h3><div class="muscles">' + esc(eq.desc) + '</div></div></div>' +
-        block('怎么用', eq.usage) +
-        block('调整要点', eq.adjust) +
-        block('安全', eq.safety, 'bad') +
-        (related.length ? '<div class="alts">相关动作：' + related.map(function (ex) {
-          return '<a href="#ex-' + ex.id + '" data-ex="' + ex.id + '">' + esc(ex.name) + '</a>';
-        }).join('、') + '</div>' : '') +
+        '<div class="top"><div><span class="gear-cat">' + (CAT_LABEL[g.cat] || '') + '</span>' +
+        '<h3>' + esc(g.name) + '</h3></div></div>' +
+        '<div class="looks"><b>怎么认</b>' + esc(g.looks) + '</div>' +
+        block('怎么用', g.usage) +
+        block('怎么调', g.adjust) +
+        block('安全', g.safety, 'bad') +
+        (related.length ? '<div class="alts">相关动作：' + related.join('、') + '</div>' : '') +
+        (g.alt ? '<div class="alts">没有它：' + esc(g.alt) + '</div>' : '') +
         '</div>';
     }).join('');
 
@@ -476,6 +517,22 @@
         renderLibrary();
       };
     });
+
+    renderHousehold();
+  }
+
+  function renderHousehold() {
+    var box = $('#home-list');
+    if (!box) return;
+    box.innerHTML = '<div class="card" style="margin-top:18px">' +
+      '<h2>没器械？用身边的物品</h2>' +
+      '<p class="hint">重量是估算，先做轻一点确认动作能做对，再往上加。所有替代都要注意「别脱手、别打滑」。</p>' +
+      '<table><thead><tr><th>物品</th><th>约重 / 作用</th><th>能替代</th><th>注意</th></tr></thead><tbody>' +
+      D.household.map(function (h) {
+        return '<tr><td><b>' + esc(h.item) + '</b></td><td>' + esc(h.load) + '</td><td>' + esc(h.use) +
+          '</td><td>' + esc(h.note) + '</td></tr>';
+      }).join('') +
+      '</tbody></table></div>';
   }
 
   /* ---------------- 饮食 ---------------- */
