@@ -1,0 +1,91 @@
+# 练己 · Lianji
+
+**本地优先的个人训练与饮食助手。** 输入身体数据和可用器械，得到一份能直接照着练的计划：训练分化、动作要点、器械用法、每日餐单，全部在浏览器本地计算，不联网、不上传、不注册。
+
+> A local-first, zero-dependency training & nutrition planner. Everything runs in the browser: workout splits tuned to your equipment and schedule, an exercise library with form cues, gym-machine guides, and a daily meal framework. No server, no account, no tracking.
+
+---
+
+## 为什么有这个东西
+
+市面上的训练 App 大多要求登录、订阅，计划是黑盒生成的；开源自托管方案（wger、workout.cool）能力很全，但部署门槛和「今天到底练什么」之间的距离仍然很远。
+
+练己的取舍很窄，也很具体：
+
+- **只做单机。** 零依赖、纯静态、可离线，双击 `index.html` 就能用。
+- **计划可解释。** 动作由「目标 × 器械 × 经验 × 天数」规则表推出，不是模型拍脑袋；每个数字都能追溯到规则。
+- **允许缺失。** 器械不够时明说「当前器械练不到背阔肌」，而不是硬塞一个你没法做的动作。
+
+## 功能
+
+| 模块 | 内容 |
+| --- | --- |
+| 身体与额度 | Mifflin-St Jeor 估算 BMR / TDEE，按目标拆成蛋白质、碳水、脂肪 |
+| 训练计划 | 全身 / 上下肢 / 推拉腿三种分化，按每周天数与器械自动排；给出组数、次数区间、组间休息、RPE，并统计每肌群每周组数是否合理 |
+| 动作库 | 52 个动作，含 3 条要点、2 条常见错误、替代动作、肌群示意图；登记视频后可在页面内播放 |
+| 器械指南 | 11 类器械的用途、调整方式、安全要点与可做的动作 |
+| 饮食方案 | 一日四餐，每样给克数与宏量营养素；等价交换表；食堂与外食建议 |
+| 记录与导出 | 每个动作可勾选本周完成度；计划可导出 Markdown 或打印成 PDF |
+
+## 快速开始
+
+```bash
+git clone <repo-url> lianji
+cd lianji
+npm start          # 本地起服务，默认 http://127.0.0.1:8765/
+```
+
+不想装 Node 也行：
+
+- **单文件版**：直接双击 `lianji.html`（CSS/JS 全内联，离线可用）。
+- **多文件版**：双击 `index.html`。部分浏览器会限制 `file://` 下的本地存储，刷新后档案可能丢失。
+- Windows 可双击 `start.bat`，macOS / Linux 用 `./start.sh`。
+
+## 开发
+
+```bash
+npm run check   # 计算/计划生成自检 + 界面渲染自检（极简 DOM 桩）
+npm run build   # 打包单文件版 lianji.html，并复验内联脚本
+npm test        # 两者都跑
+```
+
+零构建、零依赖：没有 bundler、没有框架、没有 npm 运行时依赖。改完刷新页面即生效。
+
+数据都在 [`js/data.js`](js/data.js)：动作、器械、食物、分化模板，纯文本，一行一条。视频登记表在 [`js/videos.js`](js/videos.js)。
+
+## 架构
+
+```
+index.html        页面骨架
+lianji.html       单文件构建产物（GitHub Pages 可直接托管）
+css/style.css     深色毛玻璃样式
+js/data.js        动作库 / 器械库 / 食物库 / 分化模板
+js/videos.js      视频登记表（BVID 或本地 mp4）
+js/engine.js      纯函数：热量、计划、餐单、Markdown 导出
+js/ui.js          渲染与交互
+build-single.js   打包单文件版，附带一致性自检
+check-engine.js   逻辑自检（5 组典型档案）
+check-ui.js       渲染自检（可校验单文件版）
+```
+
+`engine.js` 不碰 DOM，可以直接在 Node 里跑；`ui.js` 只读 engine 的输出，不参与计算。
+
+## 数据与隐私
+
+所有输入只写入浏览器 `localStorage`，没有任何网络请求（视频外链除外，且只在你点击时加载）。清除站点数据即全部删除。
+
+## 路线图
+
+见 [docs/ROADMAP.md](docs/ROADMAP.md)。近期重点：动作图从示意 SVG 换成可授权的真实图片、周期化训练块、PWA 安装、单位制与多语言。
+
+## 参与贡献
+
+欢迎 issue 与 PR，尤其是：动作要点纠错、器械说明补充、食物营养数据校正。请先读 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## 免责声明
+
+本工具只做估算与排程，不是医疗建议。热量估算误差通常在 ±10%；动作说明为通用教学口径，不针对个人伤病。有伤、孕期或慢性病请先咨询专业人士。
+
+## License
+
+[MIT](LICENSE)

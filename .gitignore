@@ -1,0 +1,21 @@
+# 依赖与构建产物
+node_modules/
+dist/
+coverage/
+
+# 本地截图与临时文件
+shots/
+*.tmp
+*.log
+*.local.*
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 个人配置
+.env
+.env.local
