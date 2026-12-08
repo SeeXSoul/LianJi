@@ -112,6 +112,31 @@ git log --oneline      # 应能看到 f3b8949
 
 根目录的 `index.html` 会作为首页，完整应用直接可用（`js/`、`css/` 都是相对路径）。`lianji.html` 是离线单文件版，也可以单独访问：`.../lianji.html`。
 
+### Pages 一直是 404 怎么办
+
+先分清三种情况，别急着改设置：
+
+**1. 分支上还没有内容（最常见）**
+
+第 2 步的 push 没成功，Pages 拿不到文件，只能返回 404。在本地自检：
+
+```bash
+git ls-remote origin
+```
+
+- 有输出（能看到 `refs/heads/main` 和提交哈希）→ 远端有内容，是别的原因
+- **没有任何输出** → 远端是空的，push 根本没成功
+
+**2. Source 选错**
+
+Pages 的 Source 如果是 `GitHub Actions`，必须存在部署工作流才会发布；本项目默认不带。要么改回 `Deploy from a branch`，要么新增一个 pages 工作流。
+
+**3. 刚保存，还在构建**
+
+保存设置后通常有 1～3 分钟延迟，期间访问是 404。看仓库的 **Actions** 标签，或 Pages 设置页顶部的状态条。
+
+> 判断顺序固定：先 `git ls-remote origin`，再看 Source，最后才等。
+
 ---
 
 ## 五、补 About
