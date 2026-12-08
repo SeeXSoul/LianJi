@@ -4,6 +4,20 @@
 
 ---
 
+## 已上线信息（2026-12-08）
+
+| 项目 | 值 |
+| --- | --- |
+| 仓库 | https://github.com/SeeXSoul/Lianji |
+| Pages | https://seexsoul.github.io/Lianji/ |
+| 分支 / 目录 | `main` / `/ (root)` |
+| 部署方式 | Deploy from a branch（内部走 `pages build and deployment` 工作流） |
+
+**注意大小写**：仓库名是 `Lianji`（首字母大写），Pages 路径也必须是 `/Lianji/`。
+访问 `/lianji/` 会返回 GitHub Pages 的 404（页面提示 *There isn't a GitHub Pages site here*），
+容易误判成「没部署成功」。写链接时统一用 `/Lianji/`。
+
+
 ## 一、现状（2026-12-08）
 
 - 本地仓库：`C:\Users\30455\Documents\Projects\fitness-coach`
