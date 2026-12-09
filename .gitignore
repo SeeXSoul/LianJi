@@ -19,3 +19,7 @@ Thumbs.db
 # 个人配置
 .env
 .env.local
+
+# 器械图原始大图（只保留压缩后的 webp 与 manifest）
+assets/gear/*.jpg
+assets/gear/*.png

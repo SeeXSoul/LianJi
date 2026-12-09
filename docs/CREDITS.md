@@ -19,3 +19,16 @@
 ## 视频登记的处理方式
 
 `js/videos.js` 只保存视频 ID，播放时由原平台提供播放器与流量。若版权方要求下架，删除对应一行即可，不涉及本仓库的再分发。
+
+## 器械示意图（AI 生成）
+
+| 文件 | 器械 | 视角 | 模型 | 生成日期 |
+| --- | --- | --- | --- | --- |
+| push-machine-front.jpg | push-machine | front | doubao-seedream-4-0-20260415 | 2026-12-09 |
+| leg-press-side.jpg | leg-press | side | doubao-seedream-4-0-20260415 | 2026-12-09 |
+| lat-pulldown-front.jpg | lat-pulldown | front | doubao-seedream-4-0-20260415 | 2026-12-09 |
+| seated-row-side.jpg | seated-row | side | doubao-seedream-4-0-20260415 | 2026-12-09 |
+| hip-abduction-front.jpg | hip-abduction | front | doubao-seedream-4-0-20260415 | 2026-12-09 |
+
+生成方式：`tools/gen-images.js` 调用火山方舟图片接口，提示词见 `assets/prompts/gear.json`。
+所有图片为 AI 生成的示意图，用于帮助识别器械外形，不代表任何真实品牌；机器上的文字为生成伪影。
