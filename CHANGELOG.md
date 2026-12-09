@@ -2,6 +2,13 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [0.4.1] - 2026-12-09
+
+### Fixed
+
+- 沙箱 iframe（如各类预览面板）中读取 `navigator.serviceWorker` 会抛 SecurityError，
+  现改为 try/catch，页面不再显示报错浮层
+
 ## [0.4.0] - 2026-12-09
 
 ### Changed

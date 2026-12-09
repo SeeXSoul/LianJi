@@ -635,10 +635,15 @@
 
   /* ---------------- PWA ---------------- */
   function initPWA() {
-    if (typeof navigator === 'undefined' || !navigator.serviceWorker) return;
+    if (typeof navigator === 'undefined') return;
     if (typeof location !== 'undefined' && location.protocol === 'file:') return;
 
-    navigator.serviceWorker.register('sw.js').catch(function () { /* 离线可用性降级，不影响功能 */ });
+    // 沙箱 iframe（如各种预览面板）里读取 serviceWorker 会抛 SecurityError，不能直接判空
+    var sw;
+    try { sw = navigator.serviceWorker; } catch (e) { return; }
+    if (!sw) return;
+
+    sw.register('sw.js').catch(function () { /* 离线可用性降级，不影响功能 */ });
 
     var btn = $('#btn-install');
     if (!btn) return;
