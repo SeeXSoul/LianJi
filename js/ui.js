@@ -633,6 +633,30 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  /* ---------------- PWA ---------------- */
+  function initPWA() {
+    if (typeof navigator === 'undefined' || !navigator.serviceWorker) return;
+    if (typeof location !== 'undefined' && location.protocol === 'file:') return;
+
+    navigator.serviceWorker.register('sw.js').catch(function () { /* 离线可用性降级，不影响功能 */ });
+
+    var btn = $('#btn-install');
+    if (!btn) return;
+    var deferred = null;
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferred = e;
+      btn.hidden = false;
+    });
+    btn.onclick = function () {
+      if (!deferred) { btn.hidden = true; return; }
+      deferred.prompt();
+      deferred.userChoice.then(function () { deferred = null; btn.hidden = true; });
+    };
+    window.addEventListener('appinstalled', function () { btn.hidden = true; });
+  }
+
   /* ---------------- 初始化 ---------------- */
   function init() {
     state.profile = loadProfile();
@@ -655,6 +679,7 @@
     generate(true);
     renderLibrary();
     initVideoModal();
+    initPWA();
     var hash = (location.hash || '').replace('#', '');
     if (hash && document.getElementById('panel-' + hash)) switchTab(hash);
   }

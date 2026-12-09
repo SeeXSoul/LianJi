@@ -1,6 +1,6 @@
 {
   "name": "lianji",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "本地优先的个人训练与饮食助手：按器械与目标生成训练计划、动作库、饮食框架，纯前端零依赖。",
   "license": "MIT",
   "private": false,
@@ -11,7 +11,13 @@
     "build": "node build-single.js && node check-ui.js lianji.html",
     "test": "npm run check && npm run build"
   },
-  "keywords": ["fitness", "workout", "nutrition", "offline-first", "vanilla-js"],
+  "keywords": [
+    "fitness",
+    "workout",
+    "nutrition",
+    "offline-first",
+    "vanilla-js"
+  ],
   "engines": {
     "node": ">=18"
   }

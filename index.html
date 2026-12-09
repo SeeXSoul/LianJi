@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0e14" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="练己" />
+<meta name="description" content="按器械与目标生成训练计划，含动作库、30 条器械指南与居家替代。本地优先，离线可用。" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
 <title>练己 · 个人训练与饮食助手</title>
 <script>
 // 出错时把原因显示在页面上，而不是白屏
@@ -195,6 +202,7 @@
 </div>
 
 <div class="toast" id="toast" hidden></div>
+<button class="install-btn" id="btn-install" hidden>安装到桌面</button>
 
 <script src="js/data.js"></script>
 <script src="js/videos.js"></script>

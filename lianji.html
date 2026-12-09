@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0e14" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="练己" />
+<meta name="description" content="按器械与目标生成训练计划，含动作库、30 条器械指南与居家替代。本地优先，离线可用。" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
 <title>练己 · 个人训练与饮食助手</title>
 <script>
 // 出错时把原因显示在页面上，而不是白屏
@@ -444,6 +451,25 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .home-alt ul { margin: 4px 0 0; padding-left: 17px; }
 .home-alt li b { color: #ffd9a6; }
 
+/* PWA 安装按钮 */
+.install-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 50;
+  border: 1px solid rgba(124, 140, 255, 0.5);
+  background: rgba(22, 26, 36, 0.92);
+  backdrop-filter: blur(10px);
+  color: #dfe6ff;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.install-btn:hover { background: rgba(124, 140, 255, 0.22); color: #fff; }
+
 @media print {
   .topbar, .tabs, .bg, .actions, .toast { display: none !important; }
   body { background: #fff; color: #000; }
@@ -616,6 +642,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 </div>
 
 <div class="toast" id="toast" hidden></div>
+<button class="install-btn" id="btn-install" hidden>安装到桌面</button>
 
 <script>
 /* 练己 · 数据层
@@ -2467,6 +2494,30 @@ var FB_ENGINE = (function () {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  /* ---------------- PWA ---------------- */
+  function initPWA() {
+    if (typeof navigator === 'undefined' || !navigator.serviceWorker) return;
+    if (typeof location !== 'undefined' && location.protocol === 'file:') return;
+
+    navigator.serviceWorker.register('sw.js').catch(function () { /* 离线可用性降级，不影响功能 */ });
+
+    var btn = $('#btn-install');
+    if (!btn) return;
+    var deferred = null;
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferred = e;
+      btn.hidden = false;
+    });
+    btn.onclick = function () {
+      if (!deferred) { btn.hidden = true; return; }
+      deferred.prompt();
+      deferred.userChoice.then(function () { deferred = null; btn.hidden = true; });
+    };
+    window.addEventListener('appinstalled', function () { btn.hidden = true; });
+  }
+
   /* ---------------- 初始化 ---------------- */
   function init() {
     state.profile = loadProfile();
@@ -2489,6 +2540,7 @@ var FB_ENGINE = (function () {
     generate(true);
     renderLibrary();
     initVideoModal();
+    initPWA();
     var hash = (location.hash || '').replace('#', '');
     if (hash && document.getElementById('panel-' + hash)) switchTab(hash);
   }

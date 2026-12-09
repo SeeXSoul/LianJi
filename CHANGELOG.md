@@ -2,6 +2,15 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [0.3.0] - 2026-12-09
+
+### Added
+
+- PWA：`manifest.webmanifest` + Service Worker，可安装到主屏幕，断网可用
+- 应用图标（192 / 512 / maskable），渐变底 + 「练」字
+- 可安装时右下角出现「安装到桌面」按钮
+- 导航请求网络优先、静态资源缓存优先，改版后自动清旧缓存
+
 ## [0.2.0] - 2026-12-09
 
 ### Added
