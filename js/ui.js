@@ -645,6 +645,15 @@
 
     sw.register('sw.js').catch(function () { /* 离线可用性降级，不影响功能 */ });
 
+    // 新版本接管时自动刷新一次，避免「改版后还看到旧样式」
+    var hadController = !!sw.controller;
+    var reloading = false;
+    sw.addEventListener('controllerchange', function () {
+      if (!hadController || reloading) return;
+      reloading = true;
+      if (typeof location !== 'undefined' && location.reload) location.reload();
+    });
+
     var btn = $('#btn-install');
     if (!btn) return;
     var deferred = null;

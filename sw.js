@@ -2,7 +2,7 @@
  * 策略：导航请求走「网络优先，失败回缓存」，静态资源走「缓存优先 + 后台更新」。
  * 改静态资源后把 VERSION 加一，旧缓存会在 activate 时清掉。
  */
-const VERSION = 'lianji-v3';
+const VERSION = 'lianji-v4';
 const SHELL = [
   './',
   './index.html',

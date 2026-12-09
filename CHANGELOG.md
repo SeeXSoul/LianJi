@@ -2,6 +2,12 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [0.4.2] - 2026-12-09
+
+### Fixed
+
+- Service Worker 接管新版本时自动刷新一次，改版后不再需要手动清缓存
+
 ## [0.4.1] - 2026-12-09
 
 ### Fixed
