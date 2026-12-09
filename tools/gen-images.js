@@ -83,6 +83,23 @@ async function requestImage(item) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// 接口返回的实际格式并不总等于请求的格式（实测 Seedream 返回 JPEG），按文件头判断后缀
+function detectExt(buf) {
+  if (buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return 'jpg';
+  if (buf.length > 8 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) return 'png';
+  if (buf.length > 12 && buf.slice(0, 4).toString('ascii') === 'RIFF' &&
+      buf.slice(8, 12).toString('ascii') === 'WEBP') return 'webp';
+  return 'bin';
+}
+
+function existingFile(base) {
+  for (const ext of ['png', 'jpg', 'webp']) {
+    const p = base + '.' + ext;
+    if (fs.existsSync(p)) return p;
+  }
+  return '';
+}
+
 async function withRetry(fn, label) {
   let lastErr;
   for (let attempt = 1; attempt <= 3; attempt++) {
@@ -115,17 +132,20 @@ async function main() {
   }
 
   for (const item of list) {
-    const out = path.join(OUT_DIR, item.id + '-' + item.view + '.png');
-    if (fs.existsSync(out) && !FORCE) { log(`- 跳过（已存在）${path.basename(out)}`); continue; }
+    const base = path.join(OUT_DIR, item.id + '-' + item.view);
+    const already = existingFile(base);
+    if (already && !FORCE) { log(`- 跳过（已存在）${path.basename(already)}`); continue; }
 
     if (DRY) {
-      log(`- [dry] ${path.basename(out)}  size=${item.size || '1536x1024'}`);
+      log(`- [dry] ${item.id}-${item.view}.*  size=${item.size || '1536x1024'}`);
       log(`    prompt: ${item.prompt.slice(0, 60)}...`);
       continue;
     }
 
-    log(`- 生成 ${path.basename(out)} ...`);
-    const buf = await withRetry(() => requestImage(item), path.basename(out));
+    log(`- 生成 ${item.id}-${item.view} ...`);
+    const buf = await withRetry(() => requestImage(item), item.id + '-' + item.view);
+    const ext = detectExt(buf);
+    const out = base + '.' + ext;
     fs.writeFileSync(out, buf);
     manifest.push({
       file: path.basename(out),
@@ -137,7 +157,7 @@ async function main() {
       generatedAt: new Date().toISOString().slice(0, 10)
     });
     fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + '\n');
-    log(`  ✓ ${Math.round(buf.length / 1024)} KB`);
+    log(`  ✓ ${path.basename(out)}  ${Math.round(buf.length / 1024)} KB`);
     await sleep(800); // 温和限速
   }
 

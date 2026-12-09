@@ -34,9 +34,12 @@ def convert(src):
 
 
 def main():
-    files = sorted(glob.glob(os.path.join(SRC, "*.png")))
+    files = []
+    for ext in ("*.png", "*.jpg", "*.jpeg"):
+        files.extend(glob.glob(os.path.join(SRC, ext)))
+    files = sorted(files)
     if not files:
-        print("assets/gear 里没有 PNG，先跑 tools/gen-images.js")
+        print("assets/gear 里没有图片，先跑 tools/gen-images.js")
         return 1
     for f in files:
         dst, size, q = convert(f)
