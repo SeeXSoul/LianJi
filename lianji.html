@@ -448,6 +448,14 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   margin-bottom: 6px;
 }
 .gear-card .top { align-items: flex-start; }
+.gear-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #f7f9fc;
+}
 .gear-card h3 { margin: 0 0 6px; font-size: 16px; }
 .looks {
   font-size: 13px;
@@ -702,6 +710,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 <button class="install-btn" id="btn-install" hidden>安装到桌面</button>
 <div class="install-tip" id="install-tip" hidden></div>
 
+<script>window.FB_NO_IMAGES = true;</script>
 <script>
 /* 练己 · 数据层
  * 动作库 / 器械库 / 食物库
@@ -1273,8 +1282,7 @@ var FB_DATA = (function () {
     ['别滚腰椎，只滚背部肌肉', '关节处不要压'],
     [], '网球、水瓶（装温水）');
 
-  /* ---------------- 居家替代：身边物品 ---------------- */
-  var HOUSEHOLD = [
+  /* ---------------- 居家替代：身边物品 ---------------- */  var HOUSEHOLD = [
     { item: '1.5L 矿泉水瓶', load: '≈1.5kg/个', use: '侧平举、弯举、推举、臂屈伸', note: '装满水，握瓶颈；瓶身滑，戴手套或缠毛巾' },
     { item: '5L 油桶 / 水桶', load: '≈5kg', use: '高脚杯深蹲、罗马尼亚硬拉、划船', note: '提手好握，但桶身晃，动作放慢' },
     { item: '书包塞书', load: '5～10kg', use: '深蹲、臀推、单腿蹲、负重行走', note: '双肩背好再蹲，别单肩挂着做' },
@@ -1320,6 +1328,18 @@ var FB_DATA = (function () {
   };
   E.forEach(function (ex) {
     if (HOME[ex.id]) ex.home = HOME[ex.id];
+  });
+
+  /* ---------------- 器械示意图（AI 生成，单视角） ---------------- */
+  var GEAR_IMAGES = {
+    'push-machine': 'assets/gear/push-machine-front.webp',
+    'leg-press': 'assets/gear/leg-press-side.webp',
+    'lat-pulldown': 'assets/gear/lat-pulldown-front.webp',
+    'seated-row': 'assets/gear/seated-row-side.webp',
+    'hip-abduction': 'assets/gear/hip-abduction-front.webp'
+  };
+  GEAR.forEach(function (g) {
+    if (GEAR_IMAGES[g.id]) g.image = GEAR_IMAGES[g.id];
   });
 
   /* ---------------- 食物库（每 100g） ---------------- */
@@ -2355,6 +2375,11 @@ var FB_ENGINE = (function () {
       };
     });
 
+    // 图片加载失败就隐藏，避免出现破图占位
+    box.querySelectorAll('.gear-photo').forEach(function (img) {
+      img.onerror = function () { img.style.display = 'none'; };
+    });
+
     box.querySelectorAll('a[data-ex]').forEach(function (a) {
       a.onclick = function (ev) {
         ev.preventDefault();
@@ -2387,6 +2412,10 @@ var FB_ENGINE = (function () {
   ];
   var CAT_LABEL = { cardio: '有氧', machine: '力量器械', free: '自由重量', tool: '小工具' };
 
+  function showImages() {
+    return !(typeof window !== 'undefined' && window.FB_NO_IMAGES);
+  }
+
   function renderGear() {
     var cat = state.gearCat || '';
     var box = $('#gear-list');
@@ -2417,6 +2446,8 @@ var FB_ENGINE = (function () {
       }).filter(Boolean);
 
       return '<div class="gear-card">' +
+        (showImages() && g.image ? '<img class="gear-photo" src="' + esc(g.image) + '" alt="' + esc(g.name) +
+          ' 器械示意" loading="lazy" />' : '') +
         '<div class="top"><div><span class="gear-cat">' + (CAT_LABEL[g.cat] || '') + '</span>' +
         '<h3>' + esc(g.name) + '</h3></div></div>' +
         '<div class="looks"><b>怎么认</b>' + esc(g.looks) + '</div>' +

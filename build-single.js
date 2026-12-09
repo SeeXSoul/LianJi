@@ -18,7 +18,11 @@ for (const name of ['data', 'videos', 'engine', 'ui']) {
   inlined.push(js);
   const tag = '<script src="js/' + name + '.js"></script>';
   if (!html.includes(tag)) throw new Error('找不到脚本标签: ' + tag);
-  html = html.replace(tag, function () { return '<script>\n' + js + '\n</script>'; });
+  html = html.replace(tag, function () {
+    // 单文件版不带 assets/ 图片，置一个开关让界面隐藏图片位
+    var flag = name === 'data' ? '<script>window.FB_NO_IMAGES = true;<\/script>\n' : '';
+    return flag + '<script>\n' + js + '\n</script>';
+  });
 }
 
 // 自检：内联内容必须与源文件逐字一致，否则说明被替换模式改写了

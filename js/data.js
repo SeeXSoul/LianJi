@@ -568,8 +568,7 @@ var FB_DATA = (function () {
     ['别滚腰椎，只滚背部肌肉', '关节处不要压'],
     [], '网球、水瓶（装温水）');
 
-  /* ---------------- 居家替代：身边物品 ---------------- */
-  var HOUSEHOLD = [
+  /* ---------------- 居家替代：身边物品 ---------------- */  var HOUSEHOLD = [
     { item: '1.5L 矿泉水瓶', load: '≈1.5kg/个', use: '侧平举、弯举、推举、臂屈伸', note: '装满水，握瓶颈；瓶身滑，戴手套或缠毛巾' },
     { item: '5L 油桶 / 水桶', load: '≈5kg', use: '高脚杯深蹲、罗马尼亚硬拉、划船', note: '提手好握，但桶身晃，动作放慢' },
     { item: '书包塞书', load: '5～10kg', use: '深蹲、臀推、单腿蹲、负重行走', note: '双肩背好再蹲，别单肩挂着做' },
@@ -615,6 +614,18 @@ var FB_DATA = (function () {
   };
   E.forEach(function (ex) {
     if (HOME[ex.id]) ex.home = HOME[ex.id];
+  });
+
+  /* ---------------- 器械示意图（AI 生成，单视角） ---------------- */
+  var GEAR_IMAGES = {
+    'push-machine': 'assets/gear/push-machine-front.webp',
+    'leg-press': 'assets/gear/leg-press-side.webp',
+    'lat-pulldown': 'assets/gear/lat-pulldown-front.webp',
+    'seated-row': 'assets/gear/seated-row-side.webp',
+    'hip-abduction': 'assets/gear/hip-abduction-front.webp'
+  };
+  GEAR.forEach(function (g) {
+    if (GEAR_IMAGES[g.id]) g.image = GEAR_IMAGES[g.id];
   });
 
   /* ---------------- 食物库（每 100g） ---------------- */

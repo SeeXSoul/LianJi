@@ -436,6 +436,11 @@
       };
     });
 
+    // 图片加载失败就隐藏，避免出现破图占位
+    box.querySelectorAll('.gear-photo').forEach(function (img) {
+      img.onerror = function () { img.style.display = 'none'; };
+    });
+
     box.querySelectorAll('a[data-ex]').forEach(function (a) {
       a.onclick = function (ev) {
         ev.preventDefault();
@@ -468,6 +473,10 @@
   ];
   var CAT_LABEL = { cardio: '有氧', machine: '力量器械', free: '自由重量', tool: '小工具' };
 
+  function showImages() {
+    return !(typeof window !== 'undefined' && window.FB_NO_IMAGES);
+  }
+
   function renderGear() {
     var cat = state.gearCat || '';
     var box = $('#gear-list');
@@ -498,6 +507,8 @@
       }).filter(Boolean);
 
       return '<div class="gear-card">' +
+        (showImages() && g.image ? '<img class="gear-photo" src="' + esc(g.image) + '" alt="' + esc(g.name) +
+          ' 器械示意" loading="lazy" />' : '') +
         '<div class="top"><div><span class="gear-cat">' + (CAT_LABEL[g.cat] || '') + '</span>' +
         '<h3>' + esc(g.name) + '</h3></div></div>' +
         '<div class="looks"><b>怎么认</b>' + esc(g.looks) + '</div>' +
