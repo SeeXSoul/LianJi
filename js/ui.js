@@ -39,10 +39,10 @@
     (muscles || []).forEach(function (m) { on[m] = true; });
     var order = ['glutes', 'hams', 'quads', 'calves', 'core', 'back', 'lats', 'chest', 'shoulders', 'biceps', 'triceps'];
     var hi = order.filter(function (m) { return on[m]; }).map(function (m) {
-      return '<g class="hl" fill="#7c8cff" opacity="0.88">' + REGIONS[m] + '</g>';
+      return '<g class="hl" fill="#4f63e8" opacity="0.8">' + REGIONS[m] + '</g>';
     }).join('');
     return '<svg class="' + (cls || 'body-svg') + '" viewBox="0 0 100 145" aria-hidden="true">' +
-      '<g fill="#2c3446" stroke="#4d5872" stroke-width="1.1">' +
+      '<g fill="#dfe3ec" stroke="#9aa7bf" stroke-width="1.1">' +
       '<circle cx="50" cy="14.5" r="8"/>' +
       '<rect x="46" y="22" width="8" height="6" rx="2"/>' +
       '<path d="M39 27 Q50 23 61 27 L63 52 Q60 63 50 66 Q40 63 37 52 Z"/>' +
@@ -68,7 +68,7 @@
   };
 
   function gearSVG(kind) {
-    return '<svg class="gear-icon" width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#9fb0ff" stroke-width="2.4" stroke-linecap="round">' +
+    return '<svg class="gear-icon" width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="#4f63e8" stroke-width="2.4" stroke-linecap="round">' +
       (ICONS[kind] || ICONS.machine) + '</svg>';
   }
 

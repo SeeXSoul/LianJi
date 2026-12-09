@@ -2,6 +2,14 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [0.4.0] - 2026-12-09
+
+### Changed
+
+- 全站改为浅色主题：白底 + 半透明白卡片，文字与控件全部重新调色
+- 图标渐变改为深靛蓝→青绿，白色「练」字在浅色桌面上更清晰
+- manifest 与 `theme-color` 同步为浅色，PWA 启动不再出现深色闪切
+
 ## [0.3.1] - 2026-12-09
 
 ### Added
