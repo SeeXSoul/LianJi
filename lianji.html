@@ -14,28 +14,42 @@
 <script>
 // 出错时把原因显示在页面上，而不是白屏
 (function () {
+  var DEBUG = /[?&]debug=1/.test(location.search);
   function show(msg, stack) {
     var box = document.getElementById('fatal');
     if (!box) {
       box = document.createElement('div');
       box.id = 'fatal';
       box.style.cssText = 'position:fixed;inset:auto 12px 12px 12px;z-index:9999;max-height:45vh;overflow:auto;' +
-        'background:#2a0f14;color:#ffd9de;border:1px solid #ff7b8a;border-radius:12px;padding:14px 16px;' +
+        'background:#2a0f14;color:#ffd9de;border:1px solid #ff7b8a;border-radius:12px;padding:14px 16px 34px;' +
         'font:12px/1.6 Consolas,monospace;white-space:pre-wrap';
       document.body.appendChild(box);
     }
     box.textContent = '页面出错了（把这段发给开发者）：\n' + msg + (stack ? '\n\n' + stack : '');
+    if (!box.querySelector('.fatal-close')) {
+      var btn = document.createElement('button');
+      btn.className = 'fatal-close';
+      btn.textContent = '关闭';
+      btn.style.cssText = 'position:absolute;right:10px;bottom:8px;background:transparent;border:1px solid #ff7b8a;' +
+        'color:#ffd9de;border-radius:8px;padding:3px 10px;font-size:12px;cursor:pointer';
+      btn.onclick = function () { box.remove(); };
+      box.appendChild(btn);
+    }
   }
   window.addEventListener('error', function (e) {
-    show((e.message || '未知错误') + (e.filename ? ' @ ' + e.filename + ':' + e.lineno : ''),
-      e.error && e.error.stack);
+    var msg = e.message || '';
+    // 跨域脚本被浏览器抹成「Script error.」，对用户没有意义，只有 debug 模式才显示
+    if (!DEBUG && (msg === '' || msg === 'Script error.')) return;
+    var where = e.filename ? ' @ ' + e.filename + ':' + e.lineno : '';
+    show((msg || '未知错误') + where, DEBUG && e.error ? e.error.stack : '');
   });
   window.addEventListener('unhandledrejection', function (e) {
     show('Promise 未处理异常：' + (e.reason && e.reason.message ? e.reason.message : String(e.reason)),
-      e.reason && e.reason.stack);
+      DEBUG ? (e.reason && e.reason.stack) : '');
   });
 })();
 </script>
+<style>html, body { background: #0b0e14; margin: 0; }</style>
 <style>
 :root {
   --bg: #0b0e14;
@@ -470,6 +484,40 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 }
 .install-btn:hover { background: rgba(124, 140, 255, 0.22); color: #fff; }
 
+/* 安装指引条 */
+.install-tip {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  background: rgba(22, 26, 36, 0.96);
+  border: 1px solid rgba(124, 140, 255, 0.45);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #dfe6ff;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+.install-tip b { color: #9fb0ff; }
+.install-tip .tip-close {
+  flex: 0 0 auto;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
 @media print {
   .topbar, .tabs, .bg, .actions, .toast { display: none !important; }
   body { background: #fff; color: #000; }
@@ -643,6 +691,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
 <div class="toast" id="toast" hidden></div>
 <button class="install-btn" id="btn-install" hidden>安装到桌面</button>
+<div class="install-tip" id="install-tip" hidden></div>
 
 <script>
 /* 练己 · 数据层
@@ -2518,6 +2567,51 @@ var FB_ENGINE = (function () {
     window.addEventListener('appinstalled', function () { btn.hidden = true; });
   }
 
+  function isIOS() {
+    if (typeof navigator === 'undefined') return false;
+    if (/iPad|iPhone|iPod/.test(navigator.userAgent || '')) return true;
+    return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  }
+
+  function isStandalone() {
+    if (typeof window === 'undefined') return false;
+    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+    return typeof navigator !== 'undefined' && navigator.standalone === true;
+  }
+
+  function initInstallHint() {
+    var tip = $('#install-tip');
+    if (!tip || typeof navigator === 'undefined') return;
+    if (isStandalone()) return;
+
+    var dismissed = false;
+    try { dismissed = localStorage.getItem('lianji.installTip') === '1'; } catch (e) { /* ignore */ }
+    if (dismissed) return;
+
+    function show(html) {
+      tip.innerHTML = '<span>' + html + '</span><button type="button" class="tip-close">知道了</button>';
+      tip.hidden = false;
+      var close = tip.querySelector('.tip-close');
+      if (close) {
+        close.onclick = function () {
+          tip.hidden = true;
+          try { localStorage.setItem('lianji.installTip', '1'); } catch (e2) { /* ignore */ }
+        };
+      }
+    }
+
+    if (isIOS()) {
+      show('<b>装到桌面：</b>点底部「分享」→「添加到主屏幕」，之后打开就没有地址栏');
+      return;
+    }
+    if (/Android/i.test(navigator.userAgent || '')) {
+      setTimeout(function () {
+        var btn = $('#btn-install');
+        if (!btn || btn.hidden) show('<b>装到桌面：</b>点右上角 ⋮ →「安装应用」');
+      }, 3500);
+    }
+  }
+
   /* ---------------- 初始化 ---------------- */
   function init() {
     state.profile = loadProfile();
@@ -2541,6 +2635,7 @@ var FB_ENGINE = (function () {
     renderLibrary();
     initVideoModal();
     initPWA();
+    initInstallHint();
     var hash = (location.hash || '').replace('#', '');
     if (hash && document.getElementById('panel-' + hash)) switchTab(hash);
   }

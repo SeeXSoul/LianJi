@@ -14,28 +14,42 @@
 <script>
 // 出错时把原因显示在页面上，而不是白屏
 (function () {
+  var DEBUG = /[?&]debug=1/.test(location.search);
   function show(msg, stack) {
     var box = document.getElementById('fatal');
     if (!box) {
       box = document.createElement('div');
       box.id = 'fatal';
       box.style.cssText = 'position:fixed;inset:auto 12px 12px 12px;z-index:9999;max-height:45vh;overflow:auto;' +
-        'background:#2a0f14;color:#ffd9de;border:1px solid #ff7b8a;border-radius:12px;padding:14px 16px;' +
+        'background:#2a0f14;color:#ffd9de;border:1px solid #ff7b8a;border-radius:12px;padding:14px 16px 34px;' +
         'font:12px/1.6 Consolas,monospace;white-space:pre-wrap';
       document.body.appendChild(box);
     }
     box.textContent = '页面出错了（把这段发给开发者）：\n' + msg + (stack ? '\n\n' + stack : '');
+    if (!box.querySelector('.fatal-close')) {
+      var btn = document.createElement('button');
+      btn.className = 'fatal-close';
+      btn.textContent = '关闭';
+      btn.style.cssText = 'position:absolute;right:10px;bottom:8px;background:transparent;border:1px solid #ff7b8a;' +
+        'color:#ffd9de;border-radius:8px;padding:3px 10px;font-size:12px;cursor:pointer';
+      btn.onclick = function () { box.remove(); };
+      box.appendChild(btn);
+    }
   }
   window.addEventListener('error', function (e) {
-    show((e.message || '未知错误') + (e.filename ? ' @ ' + e.filename + ':' + e.lineno : ''),
-      e.error && e.error.stack);
+    var msg = e.message || '';
+    // 跨域脚本被浏览器抹成「Script error.」，对用户没有意义，只有 debug 模式才显示
+    if (!DEBUG && (msg === '' || msg === 'Script error.')) return;
+    var where = e.filename ? ' @ ' + e.filename + ':' + e.lineno : '';
+    show((msg || '未知错误') + where, DEBUG && e.error ? e.error.stack : '');
   });
   window.addEventListener('unhandledrejection', function (e) {
     show('Promise 未处理异常：' + (e.reason && e.reason.message ? e.reason.message : String(e.reason)),
-      e.reason && e.reason.stack);
+      DEBUG ? (e.reason && e.reason.stack) : '');
   });
 })();
 </script>
+<style>html, body { background: #0b0e14; margin: 0; }</style>
 <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -203,6 +217,7 @@
 
 <div class="toast" id="toast" hidden></div>
 <button class="install-btn" id="btn-install" hidden>安装到桌面</button>
+<div class="install-tip" id="install-tip" hidden></div>
 
 <script src="js/data.js"></script>
 <script src="js/videos.js"></script>

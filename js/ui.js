@@ -657,6 +657,51 @@
     window.addEventListener('appinstalled', function () { btn.hidden = true; });
   }
 
+  function isIOS() {
+    if (typeof navigator === 'undefined') return false;
+    if (/iPad|iPhone|iPod/.test(navigator.userAgent || '')) return true;
+    return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  }
+
+  function isStandalone() {
+    if (typeof window === 'undefined') return false;
+    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+    return typeof navigator !== 'undefined' && navigator.standalone === true;
+  }
+
+  function initInstallHint() {
+    var tip = $('#install-tip');
+    if (!tip || typeof navigator === 'undefined') return;
+    if (isStandalone()) return;
+
+    var dismissed = false;
+    try { dismissed = localStorage.getItem('lianji.installTip') === '1'; } catch (e) { /* ignore */ }
+    if (dismissed) return;
+
+    function show(html) {
+      tip.innerHTML = '<span>' + html + '</span><button type="button" class="tip-close">知道了</button>';
+      tip.hidden = false;
+      var close = tip.querySelector('.tip-close');
+      if (close) {
+        close.onclick = function () {
+          tip.hidden = true;
+          try { localStorage.setItem('lianji.installTip', '1'); } catch (e2) { /* ignore */ }
+        };
+      }
+    }
+
+    if (isIOS()) {
+      show('<b>装到桌面：</b>点底部「分享」→「添加到主屏幕」，之后打开就没有地址栏');
+      return;
+    }
+    if (/Android/i.test(navigator.userAgent || '')) {
+      setTimeout(function () {
+        var btn = $('#btn-install');
+        if (!btn || btn.hidden) show('<b>装到桌面：</b>点右上角 ⋮ →「安装应用」');
+      }, 3500);
+    }
+  }
+
   /* ---------------- 初始化 ---------------- */
   function init() {
     state.profile = loadProfile();
@@ -680,6 +725,7 @@
     renderLibrary();
     initVideoModal();
     initPWA();
+    initInstallHint();
     var hash = (location.hash || '').replace('#', '');
     if (hash && document.getElementById('panel-' + hash)) switchTab(hash);
   }
