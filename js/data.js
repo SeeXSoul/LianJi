@@ -618,7 +618,7 @@ var FB_DATA = (function () {
 
   /* ---------------- 器械示意图（AI 生成，单视角） ---------------- */
   var GEAR_IMAGES = {
-    'push-machine': 'assets/gear/push-machine-front.webp',
+    'chest-press': 'assets/gear/chest-press-front.webp',
     'leg-press': 'assets/gear/leg-press-side.webp',
     'lat-pulldown': 'assets/gear/lat-pulldown-front.webp',
     'seated-row': 'assets/gear/seated-row-side.webp',
