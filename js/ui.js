@@ -508,7 +508,7 @@
 
       return '<div class="gear-card">' +
         (showImages() && g.image ? '<img class="gear-photo" src="' + esc(g.image) + '" alt="' + esc(g.name) +
-          ' 器械示意" loading="lazy" />' : '') +
+          ' 参考图" loading="lazy" />' : '') +
         '<div class="top"><div><span class="gear-cat">' + (CAT_LABEL[g.cat] || '') + '</span>' +
         '<h3>' + esc(g.name) + '</h3></div></div>' +
         '<div class="looks"><b>怎么认</b>' + esc(g.looks) + '</div>' +
