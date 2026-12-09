@@ -90,7 +90,10 @@ var FB_VIDEOS = {
 ```
 index.html        页面骨架
 lianji.html       单文件构建产物（GitHub Pages 也可直接托管）
-css/style.css     深色毛玻璃样式
+manifest.webmanifest / sw.js   PWA 安装与离线缓存
+icons/            应用图标（192 / 512 / maskable）
+docs/screenshots/ README 配图
+css/style.css     浅色主题样式（白底卡片）
 js/data.js        动作库 / 器械库 / 食物库 / 分化模板
 js/videos.js      视频登记表（BVID 或本地 mp4）
 js/engine.js      纯函数：热量、计划、餐单、Markdown 导出
