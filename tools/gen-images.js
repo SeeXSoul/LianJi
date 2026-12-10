@@ -45,7 +45,7 @@ const MANIFEST = path.join(OUT_DIR, 'manifest.json');
 function log(...a) { console.log(...a); }
 
 function loadPrompts() {
-  const raw = fs.readFileSync(PROMPT_FILE, 'utf8');
+  const raw = fs.readFileSync(PROMPT_FILE, 'utf8').replace(/^\uFEFF/, ''); // 容错：被编辑器写入 BOM 也能读
   const list = JSON.parse(raw);
   if (!Array.isArray(list) || !list.length) throw new Error('gear.json 为空或格式不对');
   return list;

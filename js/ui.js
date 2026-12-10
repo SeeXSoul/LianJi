@@ -411,9 +411,19 @@
         var t = D.exercises.filter(function (e) { return e.id === id; })[0];
         return t ? '<a href="#ex-' + t.id + '" data-ex="' + t.id + '">' + esc(t.name) + '</a>' : '';
       }).filter(Boolean).join('、');
+      var photo = '';
+      if (showImages()) {
+        if (ex.guide) {
+          photo = '<figure class="ex-figure"><img class="ex-photo" src="' + esc(ex.guide) + '" alt="' +
+            esc(ex.name) + ' 操作指引" loading="lazy" />' +
+            '<figcaption>图上的 ① ② ③ 对应下面的要点</figcaption></figure>';
+        } else if (ex.images) {
+          photo = '<img class="ex-photo" src="' + esc(ex.images.side || ex.images.front) + '" alt="' +
+            esc(ex.name) + ' 动作示范" loading="lazy" />';
+        }
+      }
       return '<div class="ex-card" id="ex-' + esc(ex.id) + '">' +
-        (showImages() && ex.images ? '<img class="ex-photo" src="' + esc(ex.images.side || ex.images.front) +
-          '" alt="' + esc(ex.name) + ' 动作示范" loading="lazy" />' : '') +
+        photo +
         '<div class="top">' + bodySVG(ex.primary) +
         '<div><h3>' + esc(ex.name) + '</h3>' +
         '<div class="muscles">' + ex.primary.map(function (x) { return D.muscleShort[x]; }).join(' · ') +

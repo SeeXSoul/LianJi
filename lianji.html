@@ -464,6 +464,12 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   border: 1px solid var(--line);
   background: #f7f9fc;
 }
+.ex-figure { margin: 0; }
+.ex-figure figcaption {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
 .gear-card h3 { margin: 0 0 6px; font-size: 16px; }
 .looks {
   font-size: 13px;
@@ -1383,6 +1389,19 @@ var FB_DATA = (function () {
   };
   E.forEach(function (ex) {
     if (ACTION_IMAGES[ex.id]) ex.images = ACTION_IMAGES[ex.id];
+  });
+
+  /* 器械类动作：机器照片 + 编号标注（①调座椅 ②握把 ③调重量/发力方向） */
+  var ACTION_GUIDES = {
+    'leg-press': 'assets/action/leg-press-guide.webp',
+    'lat-pulldown': 'assets/action/lat-pulldown-guide.webp',
+    'machine-press': 'assets/action/machine-press-guide.webp',
+    'machine-shoulder': 'assets/action/machine-shoulder-guide.webp',
+    'cable-pushdown': 'assets/action/cable-pushdown-guide.webp',
+    'leg-curl': 'assets/action/leg-curl-guide.webp'
+  };
+  E.forEach(function (ex) {
+    if (ACTION_GUIDES[ex.id]) ex.guide = ACTION_GUIDES[ex.id];
   });
 
   /* ---------------- 食物库（每 100g） ---------------- */
@@ -2393,9 +2412,19 @@ var FB_ENGINE = (function () {
         var t = D.exercises.filter(function (e) { return e.id === id; })[0];
         return t ? '<a href="#ex-' + t.id + '" data-ex="' + t.id + '">' + esc(t.name) + '</a>' : '';
       }).filter(Boolean).join('、');
+      var photo = '';
+      if (showImages()) {
+        if (ex.guide) {
+          photo = '<figure class="ex-figure"><img class="ex-photo" src="' + esc(ex.guide) + '" alt="' +
+            esc(ex.name) + ' 操作指引" loading="lazy" />' +
+            '<figcaption>图上的 ① ② ③ 对应下面的要点</figcaption></figure>';
+        } else if (ex.images) {
+          photo = '<img class="ex-photo" src="' + esc(ex.images.side || ex.images.front) + '" alt="' +
+            esc(ex.name) + ' 动作示范" loading="lazy" />';
+        }
+      }
       return '<div class="ex-card" id="ex-' + esc(ex.id) + '">' +
-        (showImages() && ex.images ? '<img class="ex-photo" src="' + esc(ex.images.side || ex.images.front) +
-          '" alt="' + esc(ex.name) + ' 动作示范" loading="lazy" />' : '') +
+        photo +
         '<div class="top">' + bodySVG(ex.primary) +
         '<div><h3>' + esc(ex.name) + '</h3>' +
         '<div class="muscles">' + ex.primary.map(function (x) { return D.muscleShort[x]; }).join(' · ') +
