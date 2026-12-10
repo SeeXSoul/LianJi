@@ -622,7 +622,32 @@ var FB_DATA = (function () {
     'leg-press': 'assets/gear/leg-press-side.webp',
     'lat-pulldown': 'assets/gear/lat-pulldown-front.webp',
     'seated-row': 'assets/gear/seated-row-side.webp',
-    'hip-abduction': 'assets/gear/hip-abduction-front.webp'
+    'hip-abduction': 'assets/gear/hip-abduction-front.webp',
+    'treadmill': 'assets/gear/treadmill-side.webp',
+    'elliptical': 'assets/gear/elliptical-side.webp',
+    'spin-bike': 'assets/gear/spin-bike-side.webp',
+    'rower': 'assets/gear/rower-side.webp',
+    'stair-climber': 'assets/gear/stair-climber-side.webp',
+    'jump-rope': 'assets/gear/jump-rope-front.webp',
+    'leg-curl': 'assets/gear/leg-curl-side.webp',
+    'leg-extension': 'assets/gear/leg-extension-side.webp',
+    'shoulder-press': 'assets/gear/shoulder-press-front.webp',
+    'pec-deck': 'assets/gear/pec-deck-front.webp',
+    'calf-machine': 'assets/gear/calf-machine-side.webp',
+    'smith-machine': 'assets/gear/smith-machine-front.webp',
+    'assisted-pullup': 'assets/gear/assisted-pullup-front.webp',
+    'cable-station': 'assets/gear/cable-station-front.webp',
+    'squat-rack': 'assets/gear/squat-rack-front.webp',
+    'barbell': 'assets/gear/barbell-front.webp',
+    'dumbbell': 'assets/gear/dumbbell-front.webp',
+    'adjustable-dumbbell': 'assets/gear/adjustable-dumbbell-front.webp',
+    'ez-bar': 'assets/gear/ez-bar-front.webp',
+    'hex-bar': 'assets/gear/hex-bar-front.webp',
+    'kettlebell': 'assets/gear/kettlebell-front.webp',
+    'pullup-bar': 'assets/gear/pullup-bar-front.webp',
+    'resistance-band': 'assets/gear/resistance-band-front.webp',
+    'trx': 'assets/gear/trx-front.webp',
+    'foam-roller': 'assets/gear/foam-roller-front.webp'
   };
   GEAR.forEach(function (g) {
     if (GEAR_IMAGES[g.id]) g.image = GEAR_IMAGES[g.id];
