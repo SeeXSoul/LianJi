@@ -11,14 +11,14 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "assets", "gear")
+DIRS = [os.path.join(ROOT, "assets", "gear"), os.path.join(ROOT, "assets", "action")]
 LIMIT = 80 * 1024
 MAX_EDGE = 800
 
 
 def convert(src):
     name = os.path.splitext(os.path.basename(src))[0]
-    dst = os.path.join(SRC, name + ".webp")
+    dst = os.path.join(os.path.dirname(src), name + ".webp")
     img = Image.open(src).convert("RGB")
 
     scale = min(1.0, MAX_EDGE / max(img.size))
@@ -35,16 +35,17 @@ def convert(src):
 
 def main():
     files = []
-    for ext in ("*.png", "*.jpg", "*.jpeg"):
-        files.extend(glob.glob(os.path.join(SRC, ext)))
+    for d in DIRS:
+        for ext in ("*.png", "*.jpg", "*.jpeg"):
+            files.extend(glob.glob(os.path.join(d, ext)))
     files = sorted(files)
     if not files:
-        print("assets/gear 里没有图片，先跑 tools/gen-images.js")
+        print("assets/gear 与 assets/action 里都没有图片")
         return 1
     for f in files:
         dst, size, q = convert(f)
         flag = "OK " if size <= LIMIT else "OVER"
-        print(f"{flag} {os.path.basename(dst):40s} {size // 1024:4d} KB  q={q}")
+        print(f"{flag} {os.path.basename(os.path.dirname(f))}/{os.path.basename(dst):38s} {size // 1024:4d} KB  q={q}")
     return 0
 
 

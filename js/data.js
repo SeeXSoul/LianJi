@@ -657,7 +657,10 @@ var FB_DATA = (function () {
   var ACTION_IMAGES = {
     'bb-squat': { side: 'assets/action/bb-squat-side.webp', front: 'assets/action/bb-squat-front.webp' },
     'pushup': { side: 'assets/action/pushup-side.webp', front: 'assets/action/pushup-front.webp' },
-    'cable-pushdown': { side: 'assets/action/cable-pushdown-side.webp', front: 'assets/action/cable-pushdown-front.webp' }
+    'cable-pushdown': { side: 'assets/action/cable-pushdown-side.webp', front: 'assets/action/cable-pushdown-front.webp' },
+    'machine-press': { front: 'assets/action/machine-press-front.webp' },
+    'lat-pulldown': { front: 'assets/action/lat-pulldown-front.webp' },
+    'leg-press': { side: 'assets/action/leg-press-side.webp' }
   };
   E.forEach(function (ex) {
     if (ACTION_IMAGES[ex.id]) ex.images = ACTION_IMAGES[ex.id];
