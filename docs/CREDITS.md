@@ -29,6 +29,31 @@
 | lat-pulldown-front.jpg | lat-pulldown | front | doubao-seedream-4-0-20260415 | 2026-12-09 |
 | seated-row-side.jpg | seated-row | side | doubao-seedream-4-0-20260415 | 2026-12-09 |
 | hip-abduction-front.jpg | hip-abduction | front | doubao-seedream-4-0-20260415 | 2026-12-09 |
+| treadmill-side.jpg | treadmill | side | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| dumbbell-front.jpg | dumbbell | front | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| squat-rack-front.jpg | squat-rack | front | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| elliptical-side.jpg | elliptical | side | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| spin-bike-side.jpg | spin-bike | side | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| rower-side.jpg | rower | side | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| stair-climber-side.jpg | stair-climber | side | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| jump-rope-front.jpg | jump-rope | front | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| leg-curl-side.jpg | leg-curl | side | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| leg-extension-side.jpg | leg-extension | side | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| shoulder-press-front.jpg | shoulder-press | front | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| pec-deck-front.jpg | pec-deck | front | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| calf-machine-side.jpg | calf-machine | side | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| smith-machine-front.jpg | smith-machine | front | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| assisted-pullup-front.jpg | assisted-pullup | front | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| cable-station-front.jpg | cable-station | front | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| barbell-front.jpg | barbell | front | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| adjustable-dumbbell-front.jpg | adjustable-dumbbell | front | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| ez-bar-front.jpg | ez-bar | front | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| hex-bar-front.jpg | hex-bar | front | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| kettlebell-front.jpg | kettlebell | front | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| pullup-bar-front.jpg | pullup-bar | front | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| resistance-band-front.jpg | resistance-band | front | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| trx-front.jpg | trx | front | doubao-seedream-4-0-20260415 | 2026-12-10 |
+| foam-roller-front.jpg | foam-roller | front | doubao-seedream-4-0-20260415 | 2026-12-10 |
 
 生成方式：`tools/gen-images.js` 调用火山方舟图片接口，提示词见 `assets/prompts/gear.json`。
-所有图片为 AI 生成的示意图，用于帮助识别器械外形，不代表任何真实品牌；机器上的文字为生成伪影。
+图片为 AI 生成的器械参考图，用于帮助识别器械外形，不代表任何真实品牌；机器上的文字为生成伪影。
