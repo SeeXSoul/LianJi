@@ -412,15 +412,9 @@
         return t ? '<a href="#ex-' + t.id + '" data-ex="' + t.id + '">' + esc(t.name) + '</a>' : '';
       }).filter(Boolean).join('、');
       var photo = '';
-      if (showImages()) {
-        if (ex.guide) {
-          photo = '<figure class="ex-figure"><img class="ex-photo" src="' + esc(ex.guide) + '" alt="' +
-            esc(ex.name) + ' 操作指引" loading="lazy" />' +
-            '<figcaption>图上的 ① ② ③ 对应下面的要点</figcaption></figure>';
-        } else if (ex.images) {
-          photo = '<img class="ex-photo" src="' + esc(ex.images.side || ex.images.front) + '" alt="' +
-            esc(ex.name) + ' 动作示范" loading="lazy" />';
-        }
+      if (showImages() && ex.images) {
+        photo = '<img class="ex-photo" src="' + esc(ex.images.side || ex.images.front) + '" alt="' +
+          esc(ex.name) + ' 动作示范" loading="lazy" />';
       }
       return '<div class="ex-card" id="ex-' + esc(ex.id) + '">' +
         photo +

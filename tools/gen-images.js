@@ -62,6 +62,15 @@ async function requestImage(item) {
     guidance_scale: item.guidance_scale || 3
   };
 
+  // 参考图（图生图 / 编辑）：把本地图片转成 base64 data URL 一起提交
+  if (item.ref) {
+    const refPath = path.join(ROOT, item.ref);
+    const buf = fs.readFileSync(refPath);
+    const ext = detectExt(buf);
+    const mime = ext === 'jpg' ? 'jpeg' : ext;
+    body.image = 'data:image/' + mime + ';base64,' + buf.toString('base64');
+  }
+
   const res = await fetch(ENDPOINT, {
     method: 'POST',
     headers: {

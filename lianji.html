@@ -1391,19 +1391,6 @@ var FB_DATA = (function () {
     if (ACTION_IMAGES[ex.id]) ex.images = ACTION_IMAGES[ex.id];
   });
 
-  /* 器械类动作：机器照片 + 编号标注（①调座椅 ②握把 ③调重量/发力方向） */
-  var ACTION_GUIDES = {
-    'leg-press': 'assets/action/leg-press-guide.webp',
-    'lat-pulldown': 'assets/action/lat-pulldown-guide.webp',
-    'machine-press': 'assets/action/machine-press-guide.webp',
-    'machine-shoulder': 'assets/action/machine-shoulder-guide.webp',
-    'cable-pushdown': 'assets/action/cable-pushdown-guide.webp',
-    'leg-curl': 'assets/action/leg-curl-guide.webp'
-  };
-  E.forEach(function (ex) {
-    if (ACTION_GUIDES[ex.id]) ex.guide = ACTION_GUIDES[ex.id];
-  });
-
   /* ---------------- 食物库（每 100g） ---------------- */
   // [名称, 热量, 蛋白, 碳, 脂肪, 类别, 备注]
   var FOODS = [
@@ -2413,15 +2400,9 @@ var FB_ENGINE = (function () {
         return t ? '<a href="#ex-' + t.id + '" data-ex="' + t.id + '">' + esc(t.name) + '</a>' : '';
       }).filter(Boolean).join('、');
       var photo = '';
-      if (showImages()) {
-        if (ex.guide) {
-          photo = '<figure class="ex-figure"><img class="ex-photo" src="' + esc(ex.guide) + '" alt="' +
-            esc(ex.name) + ' 操作指引" loading="lazy" />' +
-            '<figcaption>图上的 ① ② ③ 对应下面的要点</figcaption></figure>';
-        } else if (ex.images) {
-          photo = '<img class="ex-photo" src="' + esc(ex.images.side || ex.images.front) + '" alt="' +
-            esc(ex.name) + ' 动作示范" loading="lazy" />';
-        }
+      if (showImages() && ex.images) {
+        photo = '<img class="ex-photo" src="' + esc(ex.images.side || ex.images.front) + '" alt="' +
+          esc(ex.name) + ' 动作示范" loading="lazy" />';
       }
       return '<div class="ex-card" id="ex-' + esc(ex.id) + '">' +
         photo +

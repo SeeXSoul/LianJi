@@ -663,19 +663,6 @@ var FB_DATA = (function () {
     if (ACTION_IMAGES[ex.id]) ex.images = ACTION_IMAGES[ex.id];
   });
 
-  /* 器械类动作：机器照片 + 编号标注（①调座椅 ②握把 ③调重量/发力方向） */
-  var ACTION_GUIDES = {
-    'leg-press': 'assets/action/leg-press-guide.webp',
-    'lat-pulldown': 'assets/action/lat-pulldown-guide.webp',
-    'machine-press': 'assets/action/machine-press-guide.webp',
-    'machine-shoulder': 'assets/action/machine-shoulder-guide.webp',
-    'cable-pushdown': 'assets/action/cable-pushdown-guide.webp',
-    'leg-curl': 'assets/action/leg-curl-guide.webp'
-  };
-  E.forEach(function (ex) {
-    if (ACTION_GUIDES[ex.id]) ex.guide = ACTION_GUIDES[ex.id];
-  });
-
   /* ---------------- 食物库（每 100g） ---------------- */
   // [名称, 热量, 蛋白, 碳, 脂肪, 类别, 备注]
   var FOODS = [
