@@ -653,6 +653,16 @@ var FB_DATA = (function () {
     if (GEAR_IMAGES[g.id]) g.image = GEAR_IMAGES[g.id];
   });
 
+  /* ---------------- 动作示范图（AI 生成，侧面 / 正面） ---------------- */
+  var ACTION_IMAGES = {
+    'bb-squat': { side: 'assets/action/bb-squat-side.webp', front: 'assets/action/bb-squat-front.webp' },
+    'pushup': { side: 'assets/action/pushup-side.webp', front: 'assets/action/pushup-front.webp' },
+    'cable-pushdown': { side: 'assets/action/cable-pushdown-side.webp', front: 'assets/action/cable-pushdown-front.webp' }
+  };
+  E.forEach(function (ex) {
+    if (ACTION_IMAGES[ex.id]) ex.images = ACTION_IMAGES[ex.id];
+  });
+
   /* ---------------- 食物库（每 100g） ---------------- */
   // [名称, 热量, 蛋白, 碳, 脂肪, 类别, 备注]
   var FOODS = [

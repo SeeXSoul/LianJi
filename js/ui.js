@@ -412,6 +412,8 @@
         return t ? '<a href="#ex-' + t.id + '" data-ex="' + t.id + '">' + esc(t.name) + '</a>' : '';
       }).filter(Boolean).join('、');
       return '<div class="ex-card" id="ex-' + esc(ex.id) + '">' +
+        (showImages() && ex.images ? '<img class="ex-photo" src="' + esc(ex.images.side || ex.images.front) +
+          '" alt="' + esc(ex.name) + ' 动作示范" loading="lazy" />' : '') +
         '<div class="top">' + bodySVG(ex.primary) +
         '<div><h3>' + esc(ex.name) + '</h3>' +
         '<div class="muscles">' + ex.primary.map(function (x) { return D.muscleShort[x]; }).join(' · ') +
@@ -437,7 +439,7 @@
     });
 
     // 图片加载失败就隐藏，避免出现破图占位
-    box.querySelectorAll('.gear-photo').forEach(function (img) {
+    box.querySelectorAll('.gear-photo, .ex-photo').forEach(function (img) {
       img.onerror = function () { img.style.display = 'none'; };
     });
 

@@ -5,9 +5,11 @@
  * 用法：
  *   ARK_API_KEY=xxx ARK_IMAGE_MODEL=ep-xxxx node tools/gen-images.js --dry-run
  *   ARK_API_KEY=xxx ARK_IMAGE_MODEL=ep-xxxx node tools/gen-images.js --only push-machine
- *   ARK_API_KEY=xxx ARK_IMAGE_MODEL=ep-xxxx node tools/gen-images.js
+ *   ARK_API_KEY=xxx ARK_IMAGE_MODEL=ep-xxxx node tools/gen-images.js --set action --only bb-squat
  *
  * 说明：
+ * - --set gear（默认）读 assets/prompts/gear.json，输出到 assets/gear/
+ * - --set action 读 assets/prompts/action.json，输出到 assets/action/
  * - 只调用「图片生成」接口，一次一张，失败重试 3 次（指数退避）。
  * - 输出 PNG 到 assets/gear/，并写一份 assets/gear/manifest.json 记录模型、提示词、日期，
  *   用于生成 docs/CREDITS.md。
@@ -19,9 +21,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
-const PROMPT_FILE = path.join(ROOT, 'assets', 'prompts', 'gear.json');
-const OUT_DIR = path.join(ROOT, 'assets', 'gear');
-const MANIFEST = path.join(OUT_DIR, 'manifest.json');
 
 const ENDPOINT = process.env.ARK_ENDPOINT || 'https://ark.cn-beijing.volces.com/api/v3/images/generations';
 const API_KEY = process.env.ARK_API_KEY || '';
@@ -34,6 +33,14 @@ const ONLY = (() => {
   return i >= 0 ? args[i + 1] : '';
 })();
 const FORCE = args.includes('--force');
+const SET = (() => {
+  const i = args.indexOf('--set');
+  return i >= 0 ? args[i + 1] : 'gear';
+})();
+
+const PROMPT_FILE = path.join(ROOT, 'assets', 'prompts', SET + '.json');
+const OUT_DIR = path.join(ROOT, 'assets', SET === 'gear' ? 'gear' : 'action');
+const MANIFEST = path.join(OUT_DIR, 'manifest.json');
 
 function log(...a) { console.log(...a); }
 
