@@ -29,7 +29,7 @@
 | --- | --- |
 | 身体与额度 | Mifflin-St Jeor 估算 BMR / TDEE，按目标拆成蛋白质、碳水、脂肪 |
 | 训练计划 | 全身 / 上下肢 / 推拉腿三种分化，按每周天数与器械自动排；给出组数、次数区间、组间休息、RPE，并统计每肌群每周组数是否合理 |
-| 动作库 | 52 个动作，含 3 条要点、2 条常见错误、替代动作、肌群示意图；登记视频后可在页面内播放 |
+| 动作库 | 53 个动作，含 3 条要点、2 条常见错误、替代动作、肌群示意图；**46 张 AI 生成的真人与器械示范图**；每个动作附 B 站示范视频入口 |
 | 器械指南 | **30 台/类**器械：先教你怎么认出它，再讲怎么调座椅、插销、安全销，以及常见误用 |
 | 居家替代 | 没器械也能练：矿泉水瓶、油桶、书包、毛巾、椅子、台阶怎么用，附重量估算与安全提示 |
 | 饮食方案 | 一日四餐，每样给克数与宏量营养素；等价交换表；食堂与外食建议 |
@@ -42,6 +42,8 @@
 git clone https://github.com/SeeXSoul/LianJi.git
 cd LianJi
 npm start          # 本地起服务，默认 http://127.0.0.1:8765/
+# Windows PowerShell 若提示「禁止运行脚本」，改用：npm.cmd start
+# 或者完全绕开 npm：node scripts/serve.js
 ```
 
 用手机访问线上地址时，浏览器会提示「添加到主屏幕」，装上就是独立 App（离线条目也会缓存）。
@@ -62,7 +64,7 @@ npm test        # 两者都跑
 
 零构建、零依赖：没有 bundler、没有框架、没有 npm 运行时依赖。改完刷新页面即生效。
 
-数据都在 [`js/data.js`](js/data.js)：30 条器械细则、52 个动作（含居家替代）、食物库、分化模板，纯文本，一行一条。视频登记表在 [`js/videos.js`](js/videos.js)。
+数据都在 [`js/data.js`](js/data.js)：30 条器械细则、53 个动作（含居家替代）、食物库、分化模板，纯文本，一行一条。图片生成流水线在 [`tools/`](tools/)，提示词在 [`assets/prompts/`](assets/prompts/)。视频登记表在 [`js/videos.js`](js/videos.js)。
 
 ## 加视频（可选）
 
@@ -76,6 +78,18 @@ var FB_VIDEOS = {
 ```
 
 只登记 ID，不下载、不转存视频文件；素材规则见 [docs/CREDITS.md](docs/CREDITS.md)。
+
+## 图片与视频
+
+| 类型 | 数量 | 说明 |
+| --- | --- | --- |
+| 器械参考图 | 30 张 | AI 生成、无人物，用于认出机器外形 |
+| 动作示范图 | 46 张 | AI 生成，覆盖约 37 个动作，器械类以真实机器照片作参考图 |
+| 未配图动作 | — | 保留肌群示意图、要点、常见错误，并给出 B 站视频入口 |
+
+图片全部 AI 生成，不代表任何真实品牌，机器上的文字是生成伪影。哪些图通过审核、哪些被撤下、失败规律是什么，都记录在 [docs/ACTION-IMAGES.md](docs/ACTION-IMAGES.md)。
+
+想自己补图：`python tools/optimize-images.py` 压缩，`node tools/gen-images.js --set action --only <动作id>` 重跑单张。
 
 ## 器械与居家替代
 
@@ -98,6 +112,10 @@ js/data.js        动作库 / 器械库 / 食物库 / 分化模板
 js/videos.js      视频登记表（BVID 或本地 mp4）
 js/engine.js      纯函数：热量、计划、餐单、Markdown 导出
 js/ui.js          渲染与交互
+assets/gear/      器械参考图（30 张 WebP）
+assets/action/    动作示范图（46 张 WebP）
+assets/prompts/   AI 生图提示词
+tools/            生图与压缩脚本
 build-single.js   打包单文件版，附带一致性自检
 check-engine.js   逻辑自检（5 组典型档案）
 check-ui.js       渲染自检（可校验单文件版）
@@ -111,7 +129,7 @@ check-ui.js       渲染自检（可校验单文件版）
 
 ## 路线图
 
-见 [docs/ROADMAP.md](docs/ROADMAP.md)。近期重点：器械图与动作图（AI 生成，已定风格）、周期化训练块、单位制与多语言。
+见 [docs/ROADMAP.md](docs/ROADMAP.md)。v1.0 已完成器械图与动作图；下一步是周期化训练块、单位制与多语言、真实动作视频。
 
 ## 参与贡献
 

@@ -2,6 +2,25 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [1.0.0] - 2026-12-13
+
+### Added
+
+- 30 张器械参考图（AI 生成、无人物），接在器械指南卡片顶部
+- 46 张动作示范图，覆盖约 37 个动作；器械类以机器照片为参考图生成
+- `tools/gen-images.js` 支持 `--set gear|action`、`--only`、`--ref`、`--dry-run`
+- `tools/optimize-images.py` 统一压缩为 WebP（长边 800、≤80KB）
+- `docs/ACTION-IMAGES.md` 记录图片审核分级与失败规律
+
+### Changed
+
+- 全站浅色主题（0.4.0 起）
+- 动作数据增加 `images` 字段，按视角表自动生成路径
+
+### Fixed
+
+- 撤下 20 张穿帮动作图（哑铃数量错误、接触点错位、动作画错），这些动作回退到文字 + 视频
+
 ## [0.4.2] - 2026-12-09
 
 ### Fixed
