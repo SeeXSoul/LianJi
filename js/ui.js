@@ -239,8 +239,19 @@
           '</div>';
       }).join('');
 
+      var warm = d.warmup && d.warmup.length
+        ? '<div class="prep warm"><b>热身 · 5～8 分钟</b><ul>' +
+          d.warmup.map(function (w) { return '<li>' + esc(w.name) + '：' + esc(w.dose) + '</li>'; }).join('') +
+          '</ul></div>'
+        : '';
+      var stretch = d.stretch && d.stretch.length
+        ? '<div class="prep stretch"><b>训练后拉伸</b><ul>' +
+          d.stretch.map(function (s) { return '<li>' + esc(s.name) + '：' + esc(s.dose) + '</li>'; }).join('') +
+          '</ul></div>'
+        : '';
+
       el.innerHTML = '<div class="day-head"><h3>' + esc(d.name) + '</h3>' +
-        '<span class="meta">动作 ' + d.items.length + ' 个</span></div>' + rows;
+        '<span class="meta">动作 ' + d.items.length + ' 个</span></div>' + warm + rows + stretch;
       box.appendChild(el);
     });
 

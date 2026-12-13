@@ -494,6 +494,22 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   cursor: pointer;
 }
 
+/* 热身 / 拉伸 */
+.prep {
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.prep b { display: block; margin-bottom: 4px; font-size: 13px; }
+.prep ul { margin: 0; padding-left: 18px; }
+.prep li { margin: 2px 0; }
+.prep.warm { background: rgba(79, 99, 232, 0.06); border: 1px solid rgba(79, 99, 232, 0.18); color: #33405a; }
+.prep.warm b { color: var(--accent); }
+.prep.stretch { background: rgba(13, 148, 136, 0.07); border: 1px solid rgba(13, 148, 136, 0.2); color: #33405a; }
+.prep.stretch b { color: #0b6f68; }
+
 @media print {
   .topbar, .tabs, .bg, .actions, .toast, .install-btn, .install-tip { display: none !important; }
   body { background: #fff; color: #000; }

@@ -547,6 +547,22 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   cursor: pointer;
 }
 
+/* 热身 / 拉伸 */
+.prep {
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.prep b { display: block; margin-bottom: 4px; font-size: 13px; }
+.prep ul { margin: 0; padding-left: 18px; }
+.prep li { margin: 2px 0; }
+.prep.warm { background: rgba(79, 99, 232, 0.06); border: 1px solid rgba(79, 99, 232, 0.18); color: #33405a; }
+.prep.warm b { color: var(--accent); }
+.prep.stretch { background: rgba(13, 148, 136, 0.07); border: 1px solid rgba(13, 148, 136, 0.2); color: #33405a; }
+.prep.stretch b { color: #0b6f68; }
+
 @media print {
   .topbar, .tabs, .bg, .actions, .toast, .install-btn, .install-tip { display: none !important; }
   body { background: #fff; color: #000; }
@@ -1438,6 +1454,72 @@ var FB_DATA = (function () {
     vs.forEach(function (v) { ex.images[v] = 'assets/action/' + ex.id + '-' + v + '.webp'; });
   });
 
+  /* ---------------- 热身与拉伸 ---------------- */
+  // 依据当天动作的模式（蹲/髋铰链/推/拉/核心/小腿/有氧）匹配动态热身
+  var WARMUP_GENERAL = { name: '低强度有氧', dose: '5 分钟（快走 / 椭圆 / 慢速跳绳），微微出汗即可' };
+
+  var WARMUP_BY_PATTERN = {
+    squat: [
+      { name: '髋关节绕环', dose: '每侧 10 次' },
+      { name: '臀桥激活', dose: '15 次，顶峰夹臀 1 秒' },
+      { name: '徒手深蹲', dose: '10 次，慢速下蹲' }
+    ],
+    hinge: [
+      { name: '髋铰链徒手练习', dose: '10 次，手扶髋向后推' },
+      { name: '猫牛式', dose: '8 次，活动脊柱' },
+      { name: '臀桥激活', dose: '15 次' }
+    ],
+    pushH: [
+      { name: '肩关节绕环', dose: '前后各 10 次' },
+      { name: '弹力带肩外旋', dose: '每侧 12 次' },
+      { name: '跪姿俯卧撑', dose: '8 次，找肩胛发力' }
+    ],
+    pushV: [
+      { name: '肩关节绕环', dose: '前后各 10 次' },
+      { name: '弹力带外旋 + 上举', dose: '每侧 10 次' },
+      { name: '空杆推举', dose: '10 次' }
+    ],
+    pullH: [
+      { name: '肩胛骨俯卧撑', dose: '10 次' },
+      { name: '弹力带下拉', dose: '15 次，先沉肩' }
+    ],
+    pullV: [
+      { name: '肩胛骨俯卧撑', dose: '10 次' },
+      { name: '悬垂放松', dose: '20 秒 × 2' }
+    ],
+    arms: [
+      { name: '手腕绕环', dose: '各 10 次' },
+      { name: '轻重量弯举', dose: '15 次，只求充血' }
+    ],
+    core: [
+      { name: '猫牛式', dose: '8 次' },
+      { name: '死虫式（轻）', dose: '每侧 6 次' }
+    ],
+    calves: [
+      { name: '踝关节绕环', dose: '每侧 10 次' },
+      { name: '扶墙提踵', dose: '15 次' }
+    ],
+    cardio: [
+      { name: '动态腿部摆动', dose: '每侧 10 次' },
+      { name: '踝关节绕环', dose: '每侧 10 次' }
+    ]
+  };
+
+  // 训练后静态拉伸：按当天练到的肌群挑
+  var STRETCH_BY_MUSCLE = {
+    chest: { name: '门框胸肌拉伸', dose: '每侧 30 秒 × 2' },
+    back: { name: '抱膝背部拉伸', dose: '30 秒 × 2' },
+    lats: { name: '扶杆背阔肌拉伸', dose: '每侧 30 秒' },
+    shoulders: { name: '交叉手臂肩后束拉伸', dose: '每侧 30 秒' },
+    biceps: { name: '墙面二头肌拉伸', dose: '每侧 30 秒' },
+    triceps: { name: '过头三头肌拉伸', dose: '每侧 30 秒' },
+    quads: { name: '站姿股四头拉伸', dose: '每侧 30 秒' },
+    hams: { name: '坐姿体前屈', dose: '30 秒 × 2' },
+    glutes: { name: '仰卧四字拉伸', dose: '每侧 30 秒' },
+    calves: { name: '推墙小腿拉伸', dose: '每侧 30 秒' },
+    core: { name: '眼镜蛇式伸展', dose: '30 秒 × 2' }
+  };
+
   /* ---------------- 食物库（每 100g） ---------------- */
   // [名称, 热量, 蛋白, 碳, 脂肪, 类别, 备注]
   var FOODS = [
@@ -1533,7 +1615,10 @@ var FB_DATA = (function () {
     household: HOUSEHOLD,
     exercises: E,
     foods: FOODS,
-    splits: SPLITS
+    splits: SPLITS,
+    warmupGeneral: WARMUP_GENERAL,
+    warmupByPattern: WARMUP_BY_PATTERN,
+    stretchByMuscle: STRETCH_BY_MUSCLE
   };
 })();
 
@@ -1750,6 +1835,31 @@ var FB_ENGINE = (function () {
     return { sets: sets, reps: reps, rest: rest, rpe: rpe };
   }
 
+  /* 热身：通用有氧 + 按当天动作模式挑动态热身；拉伸：按当天主练肌群挑 */
+  function buildWarmup(items) {
+    var drills = [];
+    var seen = {};
+    items.forEach(function (it) {
+      var list = data().warmupByPattern[it.ex.pattern] || [];
+      list.forEach(function (d) {
+        if (!seen[d.name]) { seen[d.name] = 1; drills.push(d); }
+      });
+    });
+    return [data().warmupGeneral].concat(drills.slice(0, 4));
+  }
+
+  function buildStretch(items) {
+    var out = [];
+    var seen = {};
+    items.forEach(function (it) {
+      it.ex.primary.forEach(function (m) {
+        var s = data().stretchByMuscle[m];
+        if (s && !seen[s.name]) { seen[s.name] = 1; out.push(s); }
+      });
+    });
+    return out.slice(0, 5);
+  }
+
   function buildPlan(profile) {
     var equip = equipSet(profile);
     var days = clamp(+profile.days || 3, 2, 6);
@@ -1776,7 +1886,11 @@ var FB_ENGINE = (function () {
         });
         return { ex: p.ex, scheme: scheme };
       });
-      return { name: d.name, index: di, items: items };
+      return {
+        name: d.name, index: di, items: items,
+        warmup: buildWarmup(items),
+        stretch: buildStretch(items)
+      };
     });
 
     var ranges = goal === 'strength' ? [6, 16] : level === 1 ? [6, 16] : level === 2 ? [8, 20] : [10, 24];
@@ -1991,6 +2105,14 @@ var FB_ENGINE = (function () {
       d.items.forEach(function (it) {
         L.push('| ' + it.ex.name + ' | ' + it.scheme.sets + ' × ' + it.scheme.reps + ' | ' + it.scheme.rest + ' | ' + it.scheme.rpe + ' |');
       });
+      L.push('');
+      L.push('**热身（5～8 分钟）**');
+      L.push('');
+      d.warmup.forEach(function (w) { L.push('- ' + w.name + '：' + w.dose); });
+      L.push('');
+      L.push('**训练后拉伸（每个动作 30 秒左右，不痛为度）**');
+      L.push('');
+      d.stretch.forEach(function (s) { L.push('- ' + s.name + '：' + s.dose); });
       L.push('');
     });
     L.push('### 每周容量（每肌群组数）');
@@ -2274,8 +2396,19 @@ var FB_ENGINE = (function () {
           '</div>';
       }).join('');
 
+      var warm = d.warmup && d.warmup.length
+        ? '<div class="prep warm"><b>热身 · 5～8 分钟</b><ul>' +
+          d.warmup.map(function (w) { return '<li>' + esc(w.name) + '：' + esc(w.dose) + '</li>'; }).join('') +
+          '</ul></div>'
+        : '';
+      var stretch = d.stretch && d.stretch.length
+        ? '<div class="prep stretch"><b>训练后拉伸</b><ul>' +
+          d.stretch.map(function (s) { return '<li>' + esc(s.name) + '：' + esc(s.dose) + '</li>'; }).join('') +
+          '</ul></div>'
+        : '';
+
       el.innerHTML = '<div class="day-head"><h3>' + esc(d.name) + '</h3>' +
-        '<span class="meta">动作 ' + d.items.length + ' 个</span></div>' + rows;
+        '<span class="meta">动作 ' + d.items.length + ' 个</span></div>' + warm + rows + stretch;
       box.appendChild(el);
     });
 

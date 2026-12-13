@@ -710,6 +710,72 @@ var FB_DATA = (function () {
     vs.forEach(function (v) { ex.images[v] = 'assets/action/' + ex.id + '-' + v + '.webp'; });
   });
 
+  /* ---------------- 热身与拉伸 ---------------- */
+  // 依据当天动作的模式（蹲/髋铰链/推/拉/核心/小腿/有氧）匹配动态热身
+  var WARMUP_GENERAL = { name: '低强度有氧', dose: '5 分钟（快走 / 椭圆 / 慢速跳绳），微微出汗即可' };
+
+  var WARMUP_BY_PATTERN = {
+    squat: [
+      { name: '髋关节绕环', dose: '每侧 10 次' },
+      { name: '臀桥激活', dose: '15 次，顶峰夹臀 1 秒' },
+      { name: '徒手深蹲', dose: '10 次，慢速下蹲' }
+    ],
+    hinge: [
+      { name: '髋铰链徒手练习', dose: '10 次，手扶髋向后推' },
+      { name: '猫牛式', dose: '8 次，活动脊柱' },
+      { name: '臀桥激活', dose: '15 次' }
+    ],
+    pushH: [
+      { name: '肩关节绕环', dose: '前后各 10 次' },
+      { name: '弹力带肩外旋', dose: '每侧 12 次' },
+      { name: '跪姿俯卧撑', dose: '8 次，找肩胛发力' }
+    ],
+    pushV: [
+      { name: '肩关节绕环', dose: '前后各 10 次' },
+      { name: '弹力带外旋 + 上举', dose: '每侧 10 次' },
+      { name: '空杆推举', dose: '10 次' }
+    ],
+    pullH: [
+      { name: '肩胛骨俯卧撑', dose: '10 次' },
+      { name: '弹力带下拉', dose: '15 次，先沉肩' }
+    ],
+    pullV: [
+      { name: '肩胛骨俯卧撑', dose: '10 次' },
+      { name: '悬垂放松', dose: '20 秒 × 2' }
+    ],
+    arms: [
+      { name: '手腕绕环', dose: '各 10 次' },
+      { name: '轻重量弯举', dose: '15 次，只求充血' }
+    ],
+    core: [
+      { name: '猫牛式', dose: '8 次' },
+      { name: '死虫式（轻）', dose: '每侧 6 次' }
+    ],
+    calves: [
+      { name: '踝关节绕环', dose: '每侧 10 次' },
+      { name: '扶墙提踵', dose: '15 次' }
+    ],
+    cardio: [
+      { name: '动态腿部摆动', dose: '每侧 10 次' },
+      { name: '踝关节绕环', dose: '每侧 10 次' }
+    ]
+  };
+
+  // 训练后静态拉伸：按当天练到的肌群挑
+  var STRETCH_BY_MUSCLE = {
+    chest: { name: '门框胸肌拉伸', dose: '每侧 30 秒 × 2' },
+    back: { name: '抱膝背部拉伸', dose: '30 秒 × 2' },
+    lats: { name: '扶杆背阔肌拉伸', dose: '每侧 30 秒' },
+    shoulders: { name: '交叉手臂肩后束拉伸', dose: '每侧 30 秒' },
+    biceps: { name: '墙面二头肌拉伸', dose: '每侧 30 秒' },
+    triceps: { name: '过头三头肌拉伸', dose: '每侧 30 秒' },
+    quads: { name: '站姿股四头拉伸', dose: '每侧 30 秒' },
+    hams: { name: '坐姿体前屈', dose: '30 秒 × 2' },
+    glutes: { name: '仰卧四字拉伸', dose: '每侧 30 秒' },
+    calves: { name: '推墙小腿拉伸', dose: '每侧 30 秒' },
+    core: { name: '眼镜蛇式伸展', dose: '30 秒 × 2' }
+  };
+
   /* ---------------- 食物库（每 100g） ---------------- */
   // [名称, 热量, 蛋白, 碳, 脂肪, 类别, 备注]
   var FOODS = [
@@ -805,6 +871,9 @@ var FB_DATA = (function () {
     household: HOUSEHOLD,
     exercises: E,
     foods: FOODS,
-    splits: SPLITS
+    splits: SPLITS,
+    warmupGeneral: WARMUP_GENERAL,
+    warmupByPattern: WARMUP_BY_PATTERN,
+    stretchByMuscle: STRETCH_BY_MUSCLE
   };
 })();

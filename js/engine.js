@@ -187,6 +187,31 @@ var FB_ENGINE = (function () {
     return { sets: sets, reps: reps, rest: rest, rpe: rpe };
   }
 
+  /* 热身：通用有氧 + 按当天动作模式挑动态热身；拉伸：按当天主练肌群挑 */
+  function buildWarmup(items) {
+    var drills = [];
+    var seen = {};
+    items.forEach(function (it) {
+      var list = data().warmupByPattern[it.ex.pattern] || [];
+      list.forEach(function (d) {
+        if (!seen[d.name]) { seen[d.name] = 1; drills.push(d); }
+      });
+    });
+    return [data().warmupGeneral].concat(drills.slice(0, 4));
+  }
+
+  function buildStretch(items) {
+    var out = [];
+    var seen = {};
+    items.forEach(function (it) {
+      it.ex.primary.forEach(function (m) {
+        var s = data().stretchByMuscle[m];
+        if (s && !seen[s.name]) { seen[s.name] = 1; out.push(s); }
+      });
+    });
+    return out.slice(0, 5);
+  }
+
   function buildPlan(profile) {
     var equip = equipSet(profile);
     var days = clamp(+profile.days || 3, 2, 6);
@@ -213,7 +238,11 @@ var FB_ENGINE = (function () {
         });
         return { ex: p.ex, scheme: scheme };
       });
-      return { name: d.name, index: di, items: items };
+      return {
+        name: d.name, index: di, items: items,
+        warmup: buildWarmup(items),
+        stretch: buildStretch(items)
+      };
     });
 
     var ranges = goal === 'strength' ? [6, 16] : level === 1 ? [6, 16] : level === 2 ? [8, 20] : [10, 24];
@@ -428,6 +457,14 @@ var FB_ENGINE = (function () {
       d.items.forEach(function (it) {
         L.push('| ' + it.ex.name + ' | ' + it.scheme.sets + ' × ' + it.scheme.reps + ' | ' + it.scheme.rest + ' | ' + it.scheme.rpe + ' |');
       });
+      L.push('');
+      L.push('**热身（5～8 分钟）**');
+      L.push('');
+      d.warmup.forEach(function (w) { L.push('- ' + w.name + '：' + w.dose); });
+      L.push('');
+      L.push('**训练后拉伸（每个动作 30 秒左右，不痛为度）**');
+      L.push('');
+      d.stretch.forEach(function (s) { L.push('- ' + s.name + '：' + s.dose); });
       L.push('');
     });
     L.push('### 每周容量（每肌群组数）');
