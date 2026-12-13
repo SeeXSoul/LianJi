@@ -776,6 +776,58 @@ var FB_DATA = (function () {
     core: { name: '眼镜蛇式伸展', dose: '30 秒 × 2' }
   };
 
+  /* ---------------- 热身 / 拉伸动作条目（进动作库，按类型筛选） ---------------- */
+  var MOBILITY = [];
+  function mob(id, kind, name, dose, muscles, cues, mistakes) {
+    MOBILITY.push({ id: id, kind: kind, name: name, dose: dose, muscles: muscles || [], cues: cues, mistakes: mistakes || [] });
+  }
+
+  // —— 热身（动态）
+  mob('mo-walk', 'warmup', '低强度有氧', '5 分钟', [], ['快走、椭圆或慢速跳绳都行', '目标是微微出汗、心率上来，不是练到累'], ['一上来就冲强度']);
+  mob('mo-hip-circle', 'warmup', '髋关节绕环', '每侧 10 次', ['glutes'], ['手扶墙或架子站稳', '画大圆，正反各 10 次'], ['幅度太小，等于没热身']);
+  mob('mo-bridge', 'warmup', '臀桥激活', '15 次', ['glutes'], ['仰卧屈膝，脚掌踩地', '顶起时夹臀 1 秒，感受臀部发力而不是腰'], ['用腰把身体顶起来']);
+  mob('mo-hip-hinge', 'warmup', '髋铰链徒手练习', '10 次', ['hams', 'glutes'], ['双手扶髋，臀部向后推，膝盖微屈', '上身随髋前倾，背部保持中立'], ['做成深蹲（膝盖先弯）']);
+  mob('mo-cat-cow', 'warmup', '猫牛式', '8 次', ['core'], ['四点支撑，吸气塌腰抬头，呼气拱背低头', '动作跟着呼吸走，慢速'], ['只动手臂不动脊柱']);
+  mob('mo-shoulder-circle', 'warmup', '肩关节绕环', '前后各 10 次', ['shoulders'], ['手臂伸直画大圆', '正向、反向各 10 次'], ['幅度太小']);
+  mob('mo-band-rotation', 'warmup', '弹力带肩外旋', '每侧 12 次', ['shoulders'], ['弹力带固定在肘部高度，上臂夹紧身体', '小臂向外转开，控制回程'], ['上臂跟着外展']);
+  mob('mo-scap-pushup', 'warmup', '肩胛骨俯卧撑', '10 次', ['back'], ['俯卧撑起始位，手肘保持伸直', '只让肩胛骨下沉、后缩'], ['靠屈肘借力']);
+  mob('mo-hang', 'warmup', '悬垂放松', '20 秒 × 2', ['lats'], ['双手握杠自然悬垂，肩膀放松', '感受脊柱被拉长'], ['甩动身体']);
+  mob('mo-wrist', 'warmup', '手腕绕环', '各 10 次', [], ['双手向前伸直，手腕正反各绕 10 次', '顺便活动手指'], ['忽略这个环节，直接上重量']);
+  mob('mo-ankle', 'warmup', '踝关节绕环', '每侧 10 次', ['calves'], ['脚尖点地画圈，正反各 10 次', '有旧伤的话幅度小一点'], ['直接跑跳']);
+  mob('mo-leg-swing', 'warmup', '动态腿部摆动', '每侧 10 次', ['hams'], ['手扶墙，一条腿前后摆动', '再换成左右摆动，幅度逐渐加大'], ['一开始就甩到极限']);
+
+  // —— 拉伸（静态）
+  mob('st-chest', 'stretch', '门框胸肌拉伸', '每侧 30 秒 × 2', ['chest'], ['前臂贴门框，肘略高于肩', '身体向前转，胸肌有拉伸感即可'], ['拉到疼、耸肩']);
+  mob('st-knee-back', 'stretch', '抱膝背部拉伸', '30 秒 × 2', ['back'], ['仰卧抱膝贴胸', '感受下背被拉开'], ['猛拉']);
+  mob('st-lat', 'stretch', '扶杆背阔肌拉伸', '每侧 30 秒', ['lats'], ['双手扶杆，臀部向后坐', '头埋在两臂之间'], ['只弓背不坐髋']);
+  mob('st-rear-delt', 'stretch', '交叉手臂肩后束拉伸', '每侧 30 秒', ['shoulders'], ['一只手臂横过胸前，另一只手压肘', '肩膀下沉不耸'], ['耸肩']);
+  mob('st-biceps', 'stretch', '墙面二头肌拉伸', '每侧 30 秒', ['biceps'], ['手掌贴墙、手臂伸直，身体转开', '掌心贴墙才有效'], ['屈肘']);
+  mob('st-triceps', 'stretch', '过头三头肌拉伸', '每侧 30 秒', ['triceps'], ['一只手肘朝上放在脑后，另一只手轻压', '腰不要后仰'], ['用力压到疼']);
+  mob('st-quads', 'stretch', '站姿股四头拉伸', '每侧 30 秒', ['quads'], ['手抓脚踝贴向臀部，膝盖朝下', '可用墙保持平衡'], ['膝盖外翻、腰部前顶']);
+  mob('st-hams', 'stretch', '坐姿体前屈', '30 秒 × 2', ['hams'], ['坐姿双腿伸直，从髋部前倾', '背尽量直，够到哪算哪'], ['弓背硬够']);
+  mob('st-figure4', 'stretch', '仰卧四字拉伸', '每侧 30 秒', ['glutes'], ['仰卧，一侧脚踝搭在另一侧膝上', '抱住下方大腿向胸口拉'], ['腰部离地太多']);
+  mob('st-calf-wall', 'stretch', '推墙小腿拉伸', '每侧 30 秒', ['calves'], ['双手推墙，后腿伸直、脚跟踩地', '前腿屈膝，重心前移'], ['后脚跟离地']);
+  mob('st-cobra', 'stretch', '眼镜蛇式伸展', '30 秒 × 2', ['core'], ['俯卧，手掌撑地把上身推起', '髋部贴地，肩膀下沉'], ['手臂完全伸直、腰过度后仰']);
+
+  /* 热身/拉伸里不常见的动作，配示意图（其余用文字即可） */
+  var MOBILITY_IMAGES = {
+    'mo-hip-hinge': 'assets/action/mo-hip-hinge.webp',
+    'mo-band-rotation': 'assets/action/mo-band-rotation.webp',
+    'mo-scap-pushup': 'assets/action/mo-scap-pushup.webp',
+    'mo-cat-cow': 'assets/action/mo-cat-cow.webp',
+    'st-chest': 'assets/action/st-chest.webp',
+    'st-lat': 'assets/action/st-lat.webp',
+    'st-figure4': 'assets/action/st-figure4.webp',
+    'st-calf-wall': 'assets/action/st-calf-wall.webp',
+    'st-cobra': 'assets/action/st-cobra.webp',
+    'st-rear-delt': 'assets/action/st-rear-delt.webp',
+    'st-triceps': 'assets/action/st-triceps.webp',
+    'st-hams': 'assets/action/st-hams.webp'
+  };
+  MOBILITY.forEach(function (m) {
+    if (MOBILITY_IMAGES[m.id]) m.image = MOBILITY_IMAGES[m.id];
+  });
+
   /* ---------------- 食物库（每 100g） ---------------- */
   // [名称, 热量, 蛋白, 碳, 脂肪, 类别, 备注]
   var FOODS = [
@@ -874,6 +926,7 @@ var FB_DATA = (function () {
     splits: SPLITS,
     warmupGeneral: WARMUP_GENERAL,
     warmupByPattern: WARMUP_BY_PATTERN,
-    stretchByMuscle: STRETCH_BY_MUSCLE
+    stretchByMuscle: STRETCH_BY_MUSCLE,
+    mobility: MOBILITY
   };
 })();

@@ -328,8 +328,9 @@
       o.value = eq.id; o.textContent = eq.name;
       ee.appendChild(o);
     });
-    ['#lib-search', '#lib-muscle', '#lib-equip', '#lib-level'].forEach(function (s) {
+    ['#lib-search', '#lib-muscle', '#lib-equip', '#lib-level', '#lib-kind'].forEach(function (s) {
       var el = $(s);
+      if (!el) return;
       el.addEventListener('input', renderLibrary);
       el.addEventListener('change', renderLibrary);
     });
@@ -403,11 +404,40 @@
     });
   }
 
+  function renderMobility(q, muscle, kind) {
+    var list = D.mobility.filter(function (x) {
+      if (kind && x.kind !== kind) return false;
+      if (q && x.name.indexOf(q) < 0) return false;
+      if (muscle && x.muscles.indexOf(muscle) < 0) return false;
+      return true;
+    });
+    var box = $('#lib-list');
+    box.innerHTML = list.length ? list.map(function (x) {
+      var label = x.kind === 'warmup' ? '热身' : '拉伸';
+      return '<div class="ex-card" id="ex-' + esc(x.id) + '">' +
+        (showImages() && x.image ? '<img class="ex-photo" src="' + esc(x.image) + '" alt="' + esc(x.name) + '" loading="lazy" />' : '') +
+        '<div class="top"><div><span class="gear-cat">' + label + '</span>' +
+        '<h3>' + esc(x.name) + '</h3>' +
+        '<div class="muscles">剂量：' + esc(x.dose) + '</div></div></div>' +
+        '<ul>' + x.cues.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
+        (x.mistakes.length ? '<ul class="bad">' + x.mistakes.map(function (c) { return '<li>✕ ' + esc(c) + '</li>'; }).join('') + '</ul>' : '') +
+        '</div>';
+    }).join('') : '<div class="card">没有符合条件的热身/拉伸动作。</div>';
+
+    box.querySelectorAll('.ex-photo').forEach(function (img) {
+      img.onerror = function () { img.style.display = 'none'; };
+    });
+  }
+
   function renderLibrary() {
     var q = ($('#lib-search').value || '').trim();
     var m = $('#lib-muscle').value;
     var eq = $('#lib-equip').value;
     var lv = $('#lib-level').value;
+    var kindEl = $('#lib-kind');
+    var kind = kindEl ? kindEl.value : '';
+
+    if (kind) { renderMobility(q, m, kind); return; }
     var list = D.exercises.filter(function (ex) {
       if (q && ex.name.indexOf(q) < 0 && (ex.pattern || '').indexOf(q) < 0) return false;
       if (m && ex.primary.indexOf(m) < 0 && ex.secondary.indexOf(m) < 0) return false;
