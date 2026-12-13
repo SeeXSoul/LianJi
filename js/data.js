@@ -811,18 +811,17 @@ var FB_DATA = (function () {
 
   /* 热身/拉伸里不常见的动作，配示意图（其余用文字即可） */
   var MOBILITY_IMAGES = {
-    'mo-hip-hinge': 'assets/action/mo-hip-hinge.webp',
-    'mo-band-rotation': 'assets/action/mo-band-rotation.webp',
-    'mo-scap-pushup': 'assets/action/mo-scap-pushup.webp',
-    'mo-cat-cow': 'assets/action/mo-cat-cow.webp',
-    'st-chest': 'assets/action/st-chest.webp',
-    'st-lat': 'assets/action/st-lat.webp',
-    'st-figure4': 'assets/action/st-figure4.webp',
-    'st-calf-wall': 'assets/action/st-calf-wall.webp',
-    'st-cobra': 'assets/action/st-cobra.webp',
-    'st-rear-delt': 'assets/action/st-rear-delt.webp',
-    'st-triceps': 'assets/action/st-triceps.webp',
-    'st-hams': 'assets/action/st-hams.webp'
+    'mo-hip-hinge': 'assets/action/mo-hip-hinge-side.webp',
+    'mo-scap-pushup': 'assets/action/mo-scap-pushup-side.webp',
+    'mo-cat-cow': 'assets/action/mo-cat-cow-side.webp',
+    'st-chest': 'assets/action/st-chest-side.webp',
+    'st-lat': 'assets/action/st-lat-side.webp',
+    'st-figure4': 'assets/action/st-figure4-side.webp',
+    'st-calf-wall': 'assets/action/st-calf-wall-side.webp',
+    'st-cobra': 'assets/action/st-cobra-side.webp',
+    'st-rear-delt': 'assets/action/st-rear-delt-front.webp',
+    'st-triceps': 'assets/action/st-triceps-side.webp',
+    'st-hams': 'assets/action/st-hams-side.webp'
   };
   MOBILITY.forEach(function (m) {
     if (MOBILITY_IMAGES[m.id]) m.image = MOBILITY_IMAGES[m.id];
