@@ -131,6 +131,10 @@ check-ui.js       渲染自检（可校验单文件版）
 
 见 [docs/ROADMAP.md](docs/ROADMAP.md)。v1.0 已完成器械图与动作图；下一步是周期化训练块、单位制与多语言、真实动作视频。
 
+## 踩坑记录
+
+做这个项目踩过的坑（AI 生图、PWA 缓存、构建脚本、Windows 环境）整理在 [docs/LESSONS.md](docs/LESSONS.md)。
+
 ## 参与贡献
 
 欢迎 issue 与 PR，尤其是：动作要点纠错、器械说明补充、食物营养数据校正。请先读 [CONTRIBUTING.md](CONTRIBUTING.md)。
